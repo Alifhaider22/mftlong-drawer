@@ -6,7 +6,7 @@ listed as 220 × 145 × 70 mm outside). The goal is an accurate 3D model, made f
 
 ## Status (2026-12-14)
 - The user's caliper values (M1–M9, M11), the rounds and curves (photos 10–14) and the roof top with the MFTLONG logo (photos 15–16) are in the model; all checks pass.
-- **Saved** in Fusion (user asked, 2026-12-14): project "MFTLONG box", document **"Mftlong drawer"** (now version 4), next to the user's older "Model V1". It is the only open document.
+- **Saved** in Fusion (user asked, 2026-12-14): project "MFTLONG box", document **"Mftlong drawer"** (now version 5), next to the user's older "Model V1".
 - Front fixed from photos 17–22: the roof and a front bottom plate reach `H_OV` 13 ahead of the side walls (the drawer front sticks out between them); their front edges curve only `XB_BOW` 3; the side wall front edges are square.
 - To change the saved model: activate it, run `reset`, `housing`, `drawer`, `divider` (it clears the document and rebuilds it), check, then save a new version. Test changes first in a `new` document.
 - Open points: front tabs of two joined cases overlap 1 mm (snap or measuring error); M10 (divider and grooves), bar width, roof overhang and tab slope size not measured yet.
@@ -43,7 +43,7 @@ Links: measurement sheet artifact https://claude.ai/artifact/2kg5XZvsd13GvFCZR2L
 - Housing (grounded): top plate, back wall, two windowed side walls, **open underneath and at the front**;
   front crossbar across the bottom (`XB_W`, `XB_T`); two drawer stops under the top plate near the front (`ST_*`);
   side joint on both sides: a short tab at the top of each front corner (`TB_*`, at the top-plate level) and a tall plate at each back corner (`JN_*`).
-  The left (−X) tab and plate are one thickness + `JN_CLR` further forward, so two boxes side by side sit with them face to face (gap `JN_GAP`). Boxes stack by just sitting on top (user, 2026-12-14).
+  The left (−X) tab is further forward than the right tab, and the left plate (`JN_YBL` 13) is further back than the right plate (`JN_YB` 19; swapped by the user, photo 26). So on two boxes side by side the neighbour's left tab sits in front of our right tab and its left plate just behind our right plate (1 mm gap): our tab and plate are held between them (gap `JN_GAP`). Boxes stack by just sitting on top (user, 2026-12-14).
 - Drawer: slider joint "Drawer slide", rides on the crossbar (`D_Z0` = `XB_T`), stopped by the stops; limit 199.9 mm (a plain number, recomputed by the divider stage).
 - Divider: rigid to the drawer in slot `DIV_SLOT`.
 - "Housing:2" with rigid joint "Side join" is a second housing placed beside the first to test the side joint.
@@ -69,7 +69,7 @@ Links: measurement sheet artifact https://claude.ai/artifact/2kg5XZvsd13GvFCZR2L
 ## Main sizes (mm), measured 2026-12-14
 - Blue case: 146 wide (156 over the tabs) × 220 deep (+2 roof overhang) × 71.5 high; walls right 2.5, left 2.2, back 2.2; roof 2.
 - Front bottom bar 2 thick (15 wide, photo). Windows 47 × 48, strip 14.5, 11.7 off the table, first 15.5 from the front.
-- Side joint, both sides, from the table up to 68: front tab 5 out (right 7 wide with a slope, left 6), 18 / 13 from the roof edge; back plate 5 out × 5 thick, 13 (right) / 19 (left) from the back.
+- Side joint, both sides, from the table up to 68: front tab 5 out (right 7 wide with a slope, left 6), 18 / 13 from the roof edge; back plate 5 out × 5 thick, 19 (right) / 13 (left) from the back (swapped, photo 26).
 - Stop blocks 11 × 3 × 4, centres 38 from the middle, 4 from the front.
 - Clear drawer: 210 long × 141 wide × 65 high body, walls 2; front 140 × 65 × 2, down to the table; finger pocket 71 wide, 32 deep, open at the bottom, its top 36 off the table.
 - Rounds (photo estimates): case corners 4, windows 3, drawer corners 3, finger hole 8; front bar bows 3 forward.
@@ -88,6 +88,7 @@ Links: measurement sheet artifact https://claude.ai/artifact/2kg5XZvsd13GvFCZR2L
 5. Export STEP (and the f3d) to `CAD/`.
 
 ## History
+- 2026-12-14: photo 26 (user's top view): the back plates swapped sides: right 19, left 13 from the back (`JN_YB`/`JN_YBL`); the front tabs stay (right 18, left 13 from the front). Two cases side by side: plates 1 mm apart, only the known 1 mm tab overlap (340 mm³). All checks pass. Saved as version 5.
 - 2026-12-14: user: "restructure the directory, create a repo and push": `Reference Images/` → `photos/01-reference/` + `photos/02-with-scale/` with descriptive names; private GitHub repo created and pushed (URL in Links).
 - 2026-12-14: photo 25 ("orientation wrong"): the finger pocket was upside down (a U notch from the rim down). Now it opens at the bottom of the drawer front, ledge 36 off the table, hollow hump inside; `HP_TOP` and the wall trim removed (88 parameters). Drawer volume 166245 → 162347 mm³. All checks pass. Saved as version 4.
 - 2026-12-14: photos 23–24 (fit): drawer front stands on the bottom plate and sits 3 behind the roof front middle; drawer floor 4 off the table, 0.5 under the roof; stop blocks moved 4 behind the wall fronts (4 from the roof front would cut through the drawer front); finger hole walls tied to the drawer rim. All checks pass (new controls: front 1 mm into the plate, stops at 4 from the roof front). Saved as version 3.

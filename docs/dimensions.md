@@ -127,3 +127,7 @@ The rail is a plain straight guide, not a dovetail (user, 2026-12-14, photos 1.p
 ## 5g. Finger pocket orientation (photo 25)
 - The pocket in the drawer front opens at the BOTTOM: fingers go in from below. Its rounded top ledge is 36 off the table; above it the front is solid up to the rim.
 - Inside the drawer the pocket is a hollow hump on the floor, 71 wide × 32 deep.
+
+## 5h. Back plates swapped (photo 26, user, 2026-12-14)
+- Back plate distance from the case back: right (+X) 19, left (−X) 13 (was 13 / 19). Front tabs unchanged (right 18, left 13 from the front).
+- So two cases side by side lock: the neighbour's left tab sits in front of our right tab and its left plate behind our right plate.

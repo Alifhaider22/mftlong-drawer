@@ -75,8 +75,8 @@ PARAMS = [
     # The left (-X) ones sit further forward, so two cases side by side have them next to each other.
     ('JN_OUT', '5 mm', 'mm', 'Back plate: how far it sticks out of the side face. MEASURED (M5)'),
     ('JN_T', '5 mm', 'mm', 'Back plate thickness (front to back). MEASURED (M5)'),
-    ('JN_YB', '13 mm', 'mm', 'Case back face to the back face of the right (+X) plate. MEASURED (M5)'),
-    ('JN_YBL', '19 mm', 'mm', 'Case back face to the back face of the left (-X) plate. MEASURED (M5)'),
+    ('JN_YB', '19 mm', 'mm', 'Case back face to the back face of the right (+X) plate. MEASURED (M5), sides swapped by the user 2026-12-14 (photo 26)'),
+    ('JN_YBL', '13 mm', 'mm', 'Case back face to the back face of the left (-X) plate: behind the right plate of the case beside it, so its tab and plate lock between ours. MEASURED (M5), swapped (photo 26)'),
     ('JN_Z0', '0 mm', 'mm', 'Plate lower end above the table: down to the table (user)'),
     ('JN_HT', '68 mm', 'mm', 'Plate height. MEASURED (M5)'),
     ('TB_OUT', '5 mm', 'mm', 'Front tab: how far it sticks out of the side face. MEASURED (M5)'),
