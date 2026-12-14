@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawer measurement sheet</title>
+<meta name="claude:search" content="A measuring sheet in plain words, with labelled pictures of the 3D model, for a stacking parts drawer: a blue case and a clear pull-out drawer. The blue case is open underneath, with a front bottom bar, two stop blocks, and side tabs and plates that join two boxes side by side. Scale drawings mark eleven caliper measurements; each box names the two faces to measure between, values are checked against each other, and a button copies them all as text. It looks like an architect's drawing sheet with yellow markers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ecebe7);--soft:light-dark(#5b5b57,#a9a8a2);--plane:light-dark(#d8d8d4,#3a3a37);--plane2:light-dark(#bdbdb8,#55554f);--clear:light-dark(#eef1f1,#262a2a);--line:light-dark(#111111,#d6d5cf);--case:light-dark(#9fabe6,#3a4794);--hi:#ffe600;--field:light-dark(#ffffff,#222220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:500;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:26px;line-height:1.15;font-weight:500;margin:0 0 6px}
+h3{font-size:19px;line-height:1.2;margin:0;font-weight:700}
+p{margin:0 0 10px;max-width:68ch}
+.top{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.meter{min-width:220px;flex:0 1 320px}
+.meter b{font-size:34px;font-weight:500}
+.bar{height:10px;background:var(--plane);margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:var(--hi);transition:width .3s}
+figure{margin:0}
+.sheet{border-top:2px solid var(--line);border-bottom:2px solid var(--line);padding-block:8px}
+.sheet svg{width:100%;height:auto;display:block}
+svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
+figcaption{color:var(--soft);font-size:14px;margin-top:8px}
+.mk circle{fill:var(--hi);stroke:#111;stroke-width:1.2}
+.mk text{fill:#111;font-size:12px;font-weight:700;text-anchor:middle}
+.mk:hover circle,.mk:focus circle{stroke-width:3}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
+.card{border:1.5px solid var(--line);padding:18px 18px 14px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.card.done{box-shadow:inset 0 6px 0 var(--hi)}
+.head{display:flex;gap:12px;align-items:center}
+.tag{flex:none;width:40px;height:40px;border-radius:50%;background:var(--hi);color:#111;display:grid;place-items:center;font-weight:700;border:1.5px solid #111}
+ol{margin:0;padding-left:20px}
+li{margin-bottom:3px}
+.photo{background:var(--clear);padding:8px 10px;font-size:15px}
+.photo b{font-weight:700}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px 12px}
+label{display:flex;flex-direction:column;font-size:14px;color:var(--soft);gap:3px}
+label span{color:var(--ink);font-weight:500}
+input,select,textarea{font:16px "Hanken Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--plane2);padding:9px 10px;min-height:44px;width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--hi);outline-offset:1px}
+.now{font-size:13px;color:var(--soft)}
+label small{font-size:13px;color:var(--soft);line-height:1.3}
+.warn{font-size:13px;color:light-dark(#9a1b00,#ff9b80);font-weight:500}
+#checks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+#checks li{padding:8px 12px;background:var(--bg);border-left:6px solid var(--plane2)}
+#checks li.ok{border-color:#2f7d32}#checks li.bad{border-color:#d12b00}
+#checks b{margin-right:6px}
+.chk{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:15px}
+.chk input{width:22px;min-height:22px;height:22px;accent-color:#111}
+.send{background:var(--plane)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+button{font:500 16px "Hanken Grotesk",system-ui,sans-serif;min-height:44px;padding:0 20px;border:1.5px solid #111;background:var(--hi);color:#111;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+pre{background:var(--bg);border:1.5px solid var(--line);padding:14px;white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;max-height:360px;overflow:auto}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 28px;margin-top:14px}
+.tips div{border-top:1.5px solid var(--line);padding-top:8px}
+.dg{margin:0;background:var(--clear);padding:6px;color:var(--ink)}
+.dg svg{width:100%;height:auto;display:block;max-height:280px}
+.dg .p{fill:var(--case);stroke:var(--line);stroke-width:1.2}
+.dg .q{fill:var(--plane2);stroke:var(--line);stroke-width:1.2}
+.dg .c{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+.dg .o{fill:none;stroke:var(--soft);stroke-width:1;stroke-dasharray:4 3}
+.dg .dl{stroke:currentColor;stroke-width:1.4}
+.dg .ex{stroke:var(--soft);stroke-width:.9;stroke-dasharray:3 2}
+.dg .tx{fill:var(--soft);font-size:11px}
+.dg .lb circle{fill:var(--hi);stroke:#111;stroke-width:1}
+.dg .lb text{fill:#111;font-size:11px;font-weight:700;text-anchor:middle}
+@media (min-width:820px){#m5{grid-column:span 2}}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+.pics img{width:100%;height:auto;display:block;border:1.5px solid var(--line)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;align-items:center;margin-bottom:22px}
+.two img{width:100%;height:auto;display:block;border:1.5px solid var(--line)}
+.legend p{display:flex;gap:10px;align-items:flex-start}
+.sw{flex:none;width:26px;height:26px;border:1.5px solid var(--line);margin-top:2px}
+.lt{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--hi);color:#111;font-size:12px;border:1px solid #111;margin-right:4px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Drawer measurement sheet</h1>
+      <p>Eleven groups of measurements make the 3D model match your real blue case and clear drawer. Look at the pictures first to learn the names of the parts. Then for each card: measure, type the number in mm, take the photo it asks for. At the end, copy everything and send it with the photos.</p>
+    </div>
+    <div class="meter" aria-live="polite"><b id="count">0 of 11</b> measured<div class="bar"><i id="fill"></i></div></div>
+  </div>
+
+  <div class="two">
+    <figure><img src="img/overview.jpg" alt="The blue case standing still with the clear drawer pulled half out of it, labelled: blue case stays still, clear drawer slides out, drawer front where you pull"><figcaption>The two parts, from the 3D model. The drawer is pulled half out.</figcaption></figure>
+    <div class="legend">
+      <p><span class="sw" style="background:var(--case)"></span><span><b>Blue case</b>: the blue outer part. It stays on the table. It has a roof, a back wall and two side walls with windows. It has <b>no floor</b>: underneath it is open.</span></p>
+      <p><span class="sw" style="background:var(--clear);border-style:dashed"></span><span><b>Clear drawer</b>: the see-through part that slides in and out of the blue case. You pull it by its front.</span></p>
+      <p><span class="sw" style="background:var(--clear)"></span><span><b>Divider plate</b>: the loose clear plate that stands inside the drawer.</span></p>
+      <p><span>Every card below starts with <b>Blue case</b> or <b>Clear drawer</b>, so you know which part to pick up. In the drawings the blue case is blue and the clear drawer is white.</span></p>
+    </div>
+  </div>
+  <figure class="sheet">
+    <svg viewBox="0 0 1000 610" role="img" aria-label="Scale drawings of the blue case from the front and the side, and the drawer from above and in section, with eleven numbered measurement markers">
+      <defs>
+        <marker id="ar" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker>
+      </defs>
+      <g fill="currentColor" font-size="13">
+        <text x="60" y="40" font-weight="700">Blue case, front (looking into the opening)</text>
+        <text x="440" y="40" font-weight="700">Blue case, right side</text>
+        <text x="60" y="290" font-weight="700">Drawer, from above</text>
+        <text x="560" y="290" font-weight="700">Drawer, cut open in the middle</text>
+      </g>
+
+      <!-- housing front view: scale 2 px/mm, base at y=220, centre x=200 -->
+      <g stroke="var(--line)" stroke-width="1.5">
+        <rect x="50" y="84" width="10" height="136" fill="var(--plane2)" opacity=".45"/>
+        <rect x="340" y="84" width="10" height="136" fill="var(--plane2)" opacity=".45"/>
+        <rect x="56" y="84" width="288" height="5" fill="var(--case)"/>
+        <rect x="60" y="84" width="4.2" height="136" fill="var(--case)"/>
+        <rect x="335.8" y="84" width="4.2" height="136" fill="var(--case)"/>
+        <rect x="62" y="214" width="276" height="6" fill="var(--case)"/>
+        <rect x="94" y="89" width="20" height="4" fill="var(--plane2)"/>
+        <rect x="286" y="89" width="20" height="4" fill="var(--plane2)"/>
+        <rect x="340" y="88" width="10" height="132" fill="var(--plane2)"/>
+        <rect x="50" y="88" width="10" height="132" fill="var(--plane2)"/>
+      </g>
+      <g color="var(--soft)" stroke="currentColor" stroke-width="1" fill="currentColor" font-size="12">
+        <line x1="60" y1="240" x2="340" y2="240" marker-start="url(#ar)" marker-end="url(#ar)"/>
+        <text x="200" y="256" text-anchor="middle" stroke="none">width 140 (tabs and plates not included)</text>
+        <line x1="30" y1="84" x2="30" y2="220" marker-start="url(#ar)" marker-end="url(#ar)"/>
+        <text x="24" y="156" text-anchor="end" stroke="none">68</text>
+        <text x="200" y="150" text-anchor="middle" stroke="none">open front, open underneath</text>
+        <text x="200" y="208" text-anchor="middle" stroke="none">front bottom bar</text>
+        <text x="104" y="108" text-anchor="middle" stroke="none">stop block</text>
+      </g>
+
+      <!-- housing side view: x = 451.6 + Y*1.8, front at left -->
+      <g stroke="var(--line)" stroke-width="1.5">
+        <rect x="451.6" y="84" width="383.4" height="136" fill="var(--case)"/>
+        <rect x="448" y="84" width="3.6" height="5" fill="var(--case)"/>
+        <rect x="498.4" y="110" width="81" height="86" fill="var(--bg)"/>
+        <rect x="602.8" y="110" width="81" height="86" fill="var(--bg)"/>
+        <rect x="707.2" y="110" width="81" height="86" fill="var(--bg)"/>
+        <rect x="475" y="88" width="9" height="132" fill="var(--plane2)"/>
+        <rect x="823.3" y="84" width="5.4" height="136" fill="var(--plane2)"/>
+      </g>
+      <g color="var(--soft)" stroke="currentColor" stroke-width="1" fill="currentColor" font-size="12">
+        <line x1="451.6" y1="240" x2="835" y2="240" marker-start="url(#ar)" marker-end="url(#ar)"/>
+        <text x="643" y="256" text-anchor="middle" stroke="none">depth 213 (+ 2 lip at the front)</text>
+        <text x="448" y="74" stroke="none">front</text>
+        <text x="835" y="74" text-anchor="end" stroke="none">back</text>
+        <text x="490" y="108" stroke="none">tab</text>
+        <text x="818" y="150" text-anchor="end" stroke="none">plate</text>
+      </g>
+
+      <!-- drawer top view: x = 60 + (Y+24)*2, y = 300 + (70.8 - X)*2 -->
+      <g stroke="var(--line)" stroke-width="1.5">
+        <rect x="60" y="300" width="5" height="272" fill="var(--plane2)"/>
+        <rect x="65" y="306.8" width="426.8" height="258.4" fill="var(--clear)"/>
+        <rect x="68" y="309.8" width="420.8" height="252.4" fill="var(--bg)"/>
+        <rect x="60" y="359" width="65" height="154" fill="var(--clear)"/>
+        <rect x="63" y="362" width="59" height="148" fill="var(--bg)"/>
+      </g>
+      <g fill="var(--plane2)">
+        <rect x="196" y="309.8" width="2" height="3"/><rect x="201.6" y="309.8" width="2" height="3"/>
+        <rect x="196" y="559.2" width="2" height="3"/><rect x="201.6" y="559.2" width="2" height="3"/>
+        <rect x="283" y="309.8" width="2" height="3"/><rect x="288.6" y="309.8" width="2" height="3"/>
+        <rect x="283" y="559.2" width="2" height="3"/><rect x="288.6" y="559.2" width="2" height="3"/>
+        <rect x="370" y="309.8" width="2" height="3"/><rect x="375.6" y="309.8" width="2" height="3"/>
+        <rect x="370" y="559.2" width="2" height="3"/><rect x="375.6" y="559.2" width="2" height="3"/>
+      </g>
+      <line x1="373.8" y1="312" x2="373.8" y2="560" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 4"/>
+      <g color="var(--soft)" stroke="currentColor" stroke-width="1" fill="currentColor" font-size="12">
+        <line x1="60" y1="590" x2="491.8" y2="590" marker-start="url(#ar)" marker-end="url(#ar)"/>
+        <text x="276" y="606" text-anchor="middle" stroke="none">overall length 216</text>
+        <text x="92" y="440" text-anchor="middle" stroke="none">finger hole</text>
+        <text x="380" y="440" stroke="none">divider</text>
+        <text x="200" y="330" text-anchor="middle" stroke="none">divider grooves</text>
+      </g>
+
+      <!-- drawer section: x = 560 + (Y+24)*2, y = 470 - z*2 -->
+      <g stroke="var(--line)" stroke-width="1.5" fill="var(--clear)">
+        <rect x="565" y="462" width="426.8" height="3"/>
+        <rect x="988.8" y="341" width="3" height="124"/>
+        <rect x="560" y="435" width="5" height="33"/>
+        <rect x="560" y="435" width="68" height="3"/>
+        <rect x="625" y="341" width="3" height="97"/>
+      </g>
+      <line x1="873.8" y1="352" x2="873.8" y2="462" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 4"/>
+      <line x1="540" y1="470" x2="1000" y2="470" stroke="var(--soft)" stroke-width="1"/>
+      <g color="var(--soft)" stroke="currentColor" stroke-width="1" fill="currentColor" font-size="12">
+        <text x="594" y="420" text-anchor="middle" stroke="none">finger hole</text>
+        <text x="760" y="455" text-anchor="middle" stroke="none">floor</text>
+        <text x="880" y="400" stroke="none">divider</text>
+        <text x="996" y="488" text-anchor="end" stroke="none">table level</text>
+      </g>
+
+      <!-- markers -->
+      <a class="mk" href="#m1"><circle cx="352" cy="200" r="12"/><text x="352" y="204">M1</text></a>
+      <a class="mk" href="#m2"><circle cx="160" cy="68" r="12"/><text x="160" y="72">M2</text></a>
+      <a class="mk" href="#m3"><circle cx="250" cy="196" r="12"/><text x="250" y="200">M3</text></a>
+      <a class="mk" href="#m4"><circle cx="539" cy="153" r="12"/><text x="539" y="157">M4</text></a>
+      <a class="mk" href="#m5"><circle cx="480" cy="60" r="12"/><text x="480" y="64">M5</text></a>
+      <a class="mk" href="#m6"><circle cx="104" cy="126" r="12"/><text x="104" y="130">M6</text></a>
+      <a class="mk" href="#m7"><circle cx="500" cy="436" r="12"/><text x="500" y="440">M7</text></a>
+      <a class="mk" href="#m8"><circle cx="40" cy="436" r="12"/><text x="40" y="440">M8</text></a>
+      <a class="mk" href="#m9"><circle cx="600" cy="380" r="12"/><text x="600" y="384">M9</text></a>
+      <a class="mk" href="#m10"><circle cx="905" cy="430" r="13"/><text x="905" y="434">M10</text></a>
+      <a class="mk" href="#m11"><circle cx="700" cy="62" r="13"/><text x="700" y="66">M11</text></a>
+    </svg>
+    <figcaption>Drawn to scale in mm, from the numbers now in the model. Tap a yellow marker to jump to its card.</figcaption>
+  </figure>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+  <h2>Names of the parts</h2>
+  <p>Pictures from the 3D model. The cards below use these names.</p>
+  <div class="pics">
+    <figure><img src="img/housing_front.jpg" alt="The blue case the right way up, with labels: roof, front edge of the roof, small front tab, side wall strip, window, open bottom, front bottom bar, back side plate" loading="lazy"><figcaption>The blue case, right way up. It has no floor: the drawer sits on the front bottom bar.</figcaption></figure>
+    <figure><img src="img/housing_under.jpg" alt="The blue case seen from underneath, with labels: stop blocks, front bottom bar, roof inside face, side wall, back wall" loading="lazy"><figcaption>The blue case seen from underneath: the two stop blocks on the inside of the roof.</figcaption></figure>
+    <figure><img src="img/drawer.jpg" alt="The clear drawer with labels: drawer front, finger hole floor, finger hole back wall, top edge, divider plate, divider groove of two thin ribs, drawer floor" loading="lazy"><figcaption>The clear drawer and the loose divider plate.</figcaption></figure>
+    <figure><img src="img/joined.jpg" alt="Two cases side by side from above, labels: back plates of the two cases, small gap between the cases, front tabs of the two cases" loading="lazy"><figcaption>How two cases join: two cases side by side, seen from above. The tabs and plates sit next to each other.</figcaption></figure>
+  </div>
+  <div class="tips" style="margin-top:18px">
+    <div><b>Big jaws</b> (bottom of the caliper): close them on a wall to measure its thickness.</div>
+    <div><b>Small top jaws</b>: put them inside an opening and open them, for windows, gaps and holes.</div>
+    <div><b>Thin rod</b>: slides out of the end of the caliper as you open it. Use it for heights from the table.</div>
+    <div><b>Right and left</b>: your right and left hand when you stand facing the open front of the blue case.</div>
+  </div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+  <h2>What to measure</h2>
+  <p>In each drawing the yellow letter A shows what to type in the field marked A, B in field B, and so on. The arrow goes from one surface to the other. "Guess from photo" is the number the model uses now.</p>
+  <div class="tips">
+    <div><b>Before you start:</b> close the caliper fully and press zero. Measure twice and type the middle value.</div>
+    <div><b>Photos:</b> caliper on the part, its screen readable, camera straight at it. One photo per card.</div>
+    <div><b>Heights:</b> stand the part on a flat table. Stand the caliper on the table too and push out the thin rod at its end until it touches.</div>
+    <div><b>From where to where:</b> the arrow in each drawing and the small grey text under each field say the two surfaces. Keep the caliper straight, not tilted.</div>
+    <div><b>Not sure? Leave it empty.</b> If a number is very different from the guess, the page asks you to measure again.</div>
+  </div>
+  <div class="grid" id="cards" style="margin-top:22px"></div>
+</div>
+</section>
+
+<section class="band send">
+<div class="wrap">
+  <h2>Checks on your numbers</h2>
+  <p>The page checks your numbers against each other. "Check again" means one of them is probably a mistake.</p>
+  <ul id="checks"></ul>
+  <h2 style="margin-top:28px">Send the numbers</h2>
+  <p>Copy this text and paste it into the chat with your photos. The values stay in this browser if you close the page.</p>
+  <label style="max-width:720px"><span>Anything else you noticed (a shape or part the drawings do not show)</span><textarea id="notes" rows="3"></textarea></label>
+  <div class="row"><button id="copy" type="button">Copy values</button><button id="clear" class="ghost" type="button">Clear all</button><span id="msg" class="now" aria-live="polite"></span></div>
+  <pre id="out"></pre>
+</div>
+</section>
+
+<script>
+{
+// field: [key, label, model value, from -> to, optional]
+const M=[
+ {id:'m1',t:'Blue case: wall thickness',p:['H_T'],
+  how:['Stand the blue case the right way up, open front facing you. <b>Right</b> and <b>left</b> always mean your right and left hand when you face the open front.','Put the big jaws of the caliper on both sides of the wall and close them gently.'],
+  photo:'Caliper on the right wall, numbers on the screen readable.',
+  f:[['right','Right wall',2.1,'outer side to inner side, on the wall strip between two windows'],['left','Left wall',2.1,'same, on the left wall'],['back','Back wall',2.1,'outer side to inner side; reach in from the open bottom']]},
+ {id:'m2',t:'Blue case: roof thickness and its front edge',p:['H_TP'],
+  how:['Turn the blue case upside down, so the open bottom faces up.','"Roof" = the big flat top of the blue case (see the pictures above).'],
+  photo:'Caliper on the roof at the front.',
+  f:[['top','Roof thickness',2.5,'outer top surface to the inner surface of the roof'],['lip','Roof sticks out at the front',2,'front of the side wall to the front edge of the roof (type 0 if they are level)']]},
+ {id:'m3',t:'Blue case: the bar under the drawer',p:['XB_W','XB_T','D_Z0'],
+  how:['The blue case has no floor. At the front, low down, a blue bar goes across from the left wall to the right wall. The clear drawer slides on this bar (see the drawing).','Take the clear drawer out. Measure the bar: <b>A</b> its width from front to back, <b>B</b> how thick it is (table up to the top of the bar).','Put the clear drawer back in and close it. Look at the front, low down: does the bottom of the drawer touch the bar? Pick the answer below.','Only if there is a gap: measure <b>C</b>, from the table up to the bottom of the drawer.'],
+  photo:'The bar from above with the caliper across it, drawer taken out.',
+  f:[['w','Bar width, front to back',15,'front edge of the bar to its back edge'],['t','Bar thickness',3,'table up to the top of the bar'],['dz','Table to drawer bottom',3,'only if the drawer does not touch the bar: table up to the bottom of the closed drawer',true]],
+  sel:[['rest','Does the bottom of the closed drawer touch the bar?',['yes, it sits on the bar','no, there is a gap','not sure']]]},
+ {id:'m4',t:'Blue case: side windows',p:['WIN_L','WIN_HT','WIN_POST','WIN_Z0'],
+  how:['Blue case the right way up on the table.','For an opening, use the small top jaws of the caliper (they open outwards). For heights, use the thin rod from the table up.'],
+  photo:'Side wall straight in front of the camera, caliper across one window.',
+  f:[['len','Window length',45,'inner edge to inner edge, front to back'],['ht','Window height',43,'bottom inner edge to top inner edge'],['post','Strip between windows',13,'the solid strip between two windows'],['z0','Window bottom off the table',12,'table up to the bottom edge of the window'],['front','Front to first window',26,'front of the side wall to the first window\'s edge']]},
+ {id:'m5',t:'Blue case: how two cases join: small front tabs and back side plates',p:['TB_OUT','TB_W','TB_HT','TB_Y','JN_OUT','JN_T','JN_YB','JN_HT'],
+  how:['Each side of the blue case has a tab near the front and a flat plate near the back. Both go from the table up to about 68 mm (see "How two cases join" in the pictures above).','Measure the right side and the left side separately: they are not in the same place, so two cases fit next to each other.','Then put two cases side by side and take one photo from above.'],
+  photo:'Each tab from above with the ruler (like your photo 9), and one photo of two cases joined, from above.',
+  f:[['tout','Tab sticks out',4,'side of the blue case to the outer end of the tab'],['tw','Right tab width',5,'front side of the tab to its back side (include the slope)'],['twl','Left tab width',5,'same, left tab'],['tht','Tab height',68,'table up to the top of the tab (the tab goes down to the table)'],['tyr','Front to right tab',15,'front edge of the roof to the front side of the right tab'],['tyl','Front to left tab',11,'front edge of the roof to the front side of the left tab'],['pout','Plate sticks out',5,'side of the blue case to the outer edge of the plate'],['pt','Plate thickness',2.5,'front side of the plate to its back side'],['pbr','Back to right plate',4,'back of the blue case to the back side of the right plate'],['pbl','Back to left plate',6.75,'back of the blue case to the back side of the left plate'],['pht','Plate height',68,'table up to the top of the plate (the plate goes down to the table)']],
+  sel:[['slope','The sloped tab is on the',['right side','left side','both sides','no slope']]]},
+ {id:'m6',t:'Blue case: stop blocks inside the roof',p:['ST_L','ST_W','ST_HT','ST_X','ST_Y'],
+  how:['Blue case upside down. Two small blocks on the inside of the roof, near the front: they stop the drawer from falling out.','"Middle line" = the line halfway between the two side walls.'],
+  photo:'Both blocks from above with the ruler across.',
+  f:[['l','Block length',10,'end to end, left to right'],['w','Block width',3,'front side to back side'],['h','Block height',2,'roof surface up to the top of the block (thin rod)'],['x','Middle line to block centre',48,'middle line of the blue case to the centre of one block'],['y','Front to block',5,'front of the side wall to the front side of the block']]},
+ {id:'m7',t:'Clear drawer: wall and floor thickness',p:['D_T'],
+  how:['Take the clear drawer out of the blue case and put it on the table.'],
+  photo:'Caliper on the drawer side wall at its top edge.',
+  f:[['wall','Drawer wall',1.5,'outer side to inner side, at the top edge'],['floor','Drawer floor',1.5,'underside to the inner floor surface (measure at the edge of the finger hole)']]},
+ {id:'m8',t:'Clear drawer: its front',p:['FP_W','FP_H','FP_T','FP_Z0'],
+  how:['Clear drawer out of the blue case, standing on the table. "Drawer front" = the flat wall you see when the drawer is closed.'],
+  photo:'Drawer front straight in front of the camera, caliper across it.',
+  f:[['w','Front width',136,'left edge to right edge'],['h','Front height',64,'bottom edge to top edge'],['t','Front thickness',2.5,'outer surface to inner surface, at the edge'],['drop','Front hangs below the drawer',1.5,'underside of the drawer down to the bottom edge of the front (0 if level)']]},
+ {id:'m9',t:'Clear drawer: finger hole',p:['HP_Z0','HP_W','HP_D'],
+  how:['Clear drawer out of the blue case, standing on the table. The finger hole is the cut-out behind the drawer front where you pull it.'],
+  photo:'Side view of the drawer front, the thin rod in the finger hole.',
+  f:[['z0','Finger hole floor off the table',15,'table up to the top of the finger hole floor'],['w','Finger hole width',77,'inside, left to right'],['d','Finger hole depth',30,'outer surface of the drawer front to the finger hole back wall']]},
+ {id:'m10',t:'Clear drawer: divider plate and its grooves',p:['DIV_HT','DIV_T','RIB_T','RIB_D','DIV_CLR','DIV_FIRST','DIV_P'],
+  how:['The divider is the loose clear plate. It slides into a groove made by two thin ribs on the drawer side walls.','Lay the divider flat to measure it; look at the grooves from above.'],
+  photo:'Divider flat with the caliper on it; one groove from above.',
+  f:[['len','Divider length',125.6,'end to end'],['ht','Divider height',55,'bottom edge to top edge'],['t','Divider thickness',1,'one flat side to the other'],['rib','Rib thickness',1.2,'one thin rib, front side to back side'],['ribd','Rib sticks out',1.5,'drawer inner wall to the tip of the rib'],['gap','Gap between the ribs',1.4,'rib to rib (small top jaws)'],['s1','Back to groove 1',59,'outer back of the drawer to the middle of the first groove'],['s2','Back to groove 2',102.5,'same, next groove'],['s3','Back to groove 3',146,'same, groove nearest the front']]},
+ {id:'m11',t:'Overall sizes of the blue case and the clear drawer',p:['H_W','H_D','H_H','D_FRONT'],
+  how:['Blue case the right way up on the table; clear drawer taken out of it.'],
+  photo:'Blue case with the ruler along each edge, straight in front of the camera (three photos).',
+  f:[['w','Blue case width',140,'left side to right side (not counting tabs or plates)'],['d','Blue case depth',213,'front of the side wall to the back (not counting the roof edge)'],['h','Blue case height',68,'table to the top of the roof'],['dl','Drawer length',216,'back of the drawer to the outer surface of the drawer front'],['dh','Drawer height',61.5,'drawer underside to its top edge (not the front)'],['dw','Drawer width',129,'outside, left to right (not the front)']]}
+];
+
+// small dimensioned drawings, one per card; arrow letters match the cases (A = first box)
+const r=(x,y,w,h,c='p')=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+const e=(x1,y1,x2,y2)=>`<line class="ex" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+const t=(x,y,s,a='start')=>`<text class="tx" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+const d=(x1,y1,x2,y2,L,lx,ly)=>`<line class="dl" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-start="url(#AR)" marker-end="url(#AR)"/><g class="lb"><circle cx="${lx}" cy="${ly}" r="9"/><text x="${lx}" y="${ly+4}">${L}</text></g>`;
+const dg=(id,w,h,lab,parts)=>`<figure class="dg"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${lab}"><defs><marker id="ar-${id}" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>${parts.join('').replaceAll('#AR','#ar-'+id)}</svg></figure>`;
+const DG={
+ m1:dg('m1',330,200,'Housing from above: right, left and back wall thickness',[
+  r(56,20,208,150,'c'),r(40,20,16,150),r(264,20,16,150),r(40,20,240,16),
+  d(264,110,280,110,'A',300,110),d(40,110,56,110,'B',20,110),d(150,20,150,36,'C',150,54),
+  t(160,190,'open front (blue case from above, walls drawn thick)','middle')]),
+ m2:dg('m2',330,185,'Section at the front: top plate thickness and lip',[
+  `<rect class="o" x="70" y="54" width="230" height="106"/>`,r(40,40,260,14),
+  `<line class="ex" x1="20" y1="160" x2="320" y2="160"/>`,
+  d(150,40,150,54,'A',150,76),e(40,40,40,18),e(70,54,70,18),d(40,24,70,24,'B',90,24),
+  t(185,110,'side wall (behind)','middle'),t(22,176,'front'),t(318,176,'table','end')]),
+ m3:dg('m3',380,250,'Blue case and clear drawer cut open from the side: the blue bar under the front of the drawer',[
+  r(40,30,300,8,'p'),r(332,30,8,170,'p'),r(36,62,290,124,'c'),r(40,186,50,14,'p'),
+  `<line class="ex" x1="8" y1="200" x2="372" y2="200" style="stroke-dasharray:none"/>`,
+  t(190,25,'blue case (roof)','middle'),t(180,120,'clear drawer','middle'),t(180,136,'(sits on the blue bar at the front)','middle'),
+  t(372,214,'table','end'),t(36,56,'front'),t(326,56,'back','end'),
+  e(40,200,40,228),e(90,200,90,228),d(40,224,90,224,'A',108,224),t(122,228,'bar width'),
+  e(14,186,40,186),d(20,186,20,200,'B',20,172),
+  d(200,186,200,200,'C',200,172),t(212,226,'C: drawer bottom off the table'),
+  t(96,246,'↑ blue bar across the front, under the drawer')]),
+ m4:dg('m4',340,200,'Side wall: window length, height, post, height above table, front to first window',[
+  r(30,30,290,140),r(70,60,80,70,'c'),r(170,60,80,70,'c'),`<line class="ex" x1="16" y1="170" x2="330" y2="170"/>`,
+  e(70,60,70,40),e(150,60,150,40),d(70,46,150,46,'A',110,34),
+  e(250,60,272,60),e(250,130,272,130),d(266,60,266,130,'B',284,95),
+  e(150,130,150,152),e(170,130,170,152),d(150,148,170,148,'C',160,162),
+  d(100,130,100,170,'D',84,152),d(30,95,70,95,'E',50,110),
+  t(30,22,'front'),t(320,22,'back','end'),t(330,186,'table','end')]),
+ m5:dg('m5',500,270,'From above: front tabs and back plates on both sides; and the right side seen from outside',[
+  r(90,30,180,200),r(90,230,180,4),
+  r(270,190,12,12,'q'),r(78,206,12,12,'q'),r(270,44,14,10,'q'),r(76,58,14,10,'q'),
+  d(270,180,282,180,'A',276,164),
+  e(282,190,298,190),e(282,202,298,202),d(294,190,294,202,'B',310,190),
+  e(64,206,78,206),e(64,218,78,218),d(68,206,68,218,'C',52,206),
+  e(282,202,336,202),e(270,234,336,234),d(330,202,330,234,'E',346,218),
+  e(36,218,78,218),e(36,234,90,234),d(42,218,42,234,'F',24,234),
+  d(270,64,284,64,'G',277,82),
+  e(284,44,302,44),e(284,54,302,54),d(298,44,298,54,'H',314,58),
+  e(284,44,336,44),e(270,30,336,30),d(330,30,330,44,'I',346,37),
+  e(36,58,76,58),e(36,30,90,30),d(42,30,42,58,'J',24,44),
+  t(180,130,'blue case from above','middle'),t(180,252,'front (roof edge)','middle'),t(180,22,'back','middle'),
+  t(92,264,'left'),t(268,264,'right','end'),
+  r(392,60,70,120),r(402,66,10,114,'q'),r(450,66,8,114,'q'),
+  e(386,66,402,66),e(386,180,402,180),d(386,66,386,180,'D',372,123),
+  e(458,66,476,66),e(458,180,476,180),d(472,66,472,180,'K',488,123),
+  t(427,50,'right side of the blue case','middle'),t(392,196,'front'),t(462,196,'back','end')]),
+ m6:dg('m6',440,200,'Inside of the top plate, housing upside down: stop length, width, height, position',[
+  r(30,30,280,140),`<line class="ex" x1="170" y1="22" x2="170" y2="178"/>`,
+  r(70,140,40,10,'q'),r(230,140,40,10,'q'),
+  e(230,140,230,122),e(270,140,270,122),d(230,126,270,126,'A',250,112),
+  e(270,140,288,140),e(270,150,288,150),d(284,140,284,150,'B',300,145),
+  e(250,140,250,96),d(170,100,250,100,'D',210,86),d(90,150,90,170,'E',72,160),
+  t(170,190,'front','middle'),t(176,60,'middle line'),
+  r(350,150,80,10),r(380,136,14,14,'q'),e(394,136,412,136),d(408,136,408,150,'C',424,140),
+  t(390,178,'block from the side','middle')]),
+ m7:dg('m7',300,175,'Drawer cut across: wall at the rim and floor thickness',[
+  r(54,30,192,106,'c'),r(40,30,14,120,'c'),r(246,30,14,120,'c'),r(40,136,220,14,'c'),
+  e(246,30,246,14),e(260,30,260,14),d(246,20,260,20,'A',280,20),d(150,136,150,150,'B',150,118),
+  t(150,170,'drawer cut open','middle')]),
+ m8:dg('m8',390,212,'Drawer front panel: width, height, thickness, drop below the drawer',[
+  r(44,30,150,120,'c'),e(44,150,44,172),e(194,150,194,172),d(44,166,194,166,'A',119,182),
+  e(24,30,44,30),e(24,150,44,150),d(28,30,28,150,'B',14,90),
+  r(260,40,90,100,'c'),r(248,30,12,123,'c'),
+  e(248,30,248,14),e(260,30,260,14),d(248,20,260,20,'C',276,20),
+  e(350,140,368,140),e(260,153,368,153),d(364,140,364,153,'D',378,166),
+  t(119,208,'front view','middle'),t(300,208,'side view','middle')]),
+ m9:dg('m9',340,200,'Handle pocket: floor height, width, depth',[
+  r(30,30,10,130,'c'),r(40,152,140,8,'c'),r(40,110,72,6,'c'),r(112,40,6,76,'c'),`<line class="o" x1="40" y1="40" x2="180" y2="40"/>`,
+  `<line class="ex" x1="16" y1="160" x2="190" y2="160"/>`,d(76,116,76,160,'A',92,140),
+  e(30,30,30,14),e(112,40,112,14),d(30,20,112,20,'C',132,20),
+  r(210,40,120,110,'c'),r(235,40,70,50,'p'),e(235,90,235,108),e(305,90,305,108),d(235,104,305,104,'B',270,120),
+  t(100,186,'side, cut open','middle'),t(270,186,'front view','middle'),t(180,174,'table','end')]),
+ m10:dg('m10',400,260,'Divider and slots: length, height, thickness, rib, rib off wall, gap, slot positions',[
+  r(20,40,150,70,'c'),e(20,110,20,130),e(170,110,170,130),d(20,126,170,126,'A',95,142),
+  e(170,40,188,40),e(170,110,188,110),d(184,40,184,110,'B',200,75),
+  r(222,40,6,70,'c'),e(222,110,222,128),e(228,110,228,128),d(222,124,228,124,'C',225,142),
+  r(250,40,130,10,'c'),r(300,50,8,14,'q'),r(318,50,8,14,'q'),
+  d(300,72,308,72,'D',286,80),d(308,84,318,84,'F',313,100),
+  e(326,64,346,64),d(340,50,340,64,'E',356,57),t(315,34,'groove from above','middle'),
+  r(20,160,360,30,'c'),`<line class="o" x1="100" y1="160" x2="100" y2="190"/><line class="o" x1="170" y1="160" x2="170" y2="190"/><line class="o" x1="240" y1="160" x2="240" y2="190"/>`,
+  e(20,190,20,248),e(100,190,100,206),e(170,190,170,226),e(240,190,240,246),
+  d(20,202,100,202,'G',114,202),d(20,222,170,222,'H',184,222),d(20,242,240,242,'I',254,242),
+  t(22,154,'drawer from above: back'),t(380,154,'front','end')]),
+ m11:dg('m11',400,260,'Overall: housing width, depth, height; drawer length, body height, body width',[
+  r(44,40,140,70),e(44,110,44,130),e(184,110,184,130),d(44,126,184,126,'A',114,142),
+  e(24,40,44,40),e(24,110,44,110),d(28,40,28,110,'C',14,75),
+  r(222,40,160,70),r(218,40,4,4),e(222,110,222,130),e(382,110,382,130),d(222,126,382,126,'B',302,142),
+  r(44,170,160,50,'c'),r(36,165,8,60,'c'),e(36,225,36,248),e(204,220,204,248),d(36,244,204,244,'D',120,256),
+  e(204,170,222,170),e(204,220,222,220),d(218,170,218,220,'E',234,195),
+  r(270,170,110,50,'c'),e(270,220,270,248),e(380,220,380,248),d(270,244,380,244,'F',325,256),
+  t(114,32,'blue case, front','middle'),t(302,32,'blue case, side','middle'),
+  t(120,162,'drawer, side','middle'),t(325,162,'drawer, from the front','middle')])
+};
+const KEY='drawer-measure-v2';
+let S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const card=m=>`<article class="card" id="${m.id}">
+ <div class="head"><div class="tag">${m.id.toUpperCase()}</div><div><h3>${m.t}</h3><div class="now">Model names (you can ignore): ${m.p.join(', ')}</div></div></div>
+ <ol>${m.how.map(h=>`<li>${h}</li>`).join('')}</ol>
+ ${DG[m.id]||''}
+ <div class="photo"><b>Photo:</b> ${m.photo}</div>
+ <div class="fields">${m.f.map(([k,l,v,ft,opt],i)=>`<label for="${m.id}-${k}"><span><b class="lt">${String.fromCharCode(65+i)}</b>${l}${opt?' (if present)':''}</span><small>${ft}</small><input id="${m.id}-${k}" data-k="${m.id}-${k}" type="number" inputmode="decimal" step="0.05" min="0" placeholder="mm"><span class="now">guess from photo: ${v}</span><span class="warn" id="w-${m.id}-${k}"></span></label>`).join('')}
+ ${(m.sel||[]).map(([k,l,o])=>`<label for="${m.id}-${k}"><span>${l}</span><select id="${m.id}-${k}" data-k="${m.id}-${k}"><option value="">choose</option>${o.map(x=>`<option>${x}</option>`).join('')}</select></label>`).join('')}</div>
+ <label class="chk" for="${m.id}-photo"><input type="checkbox" id="${m.id}-photo" data-k="${m.id}-photo"> Photo taken</label>
+</article>`;
+document.getElementById('cards').innerHTML=M.map(card).join('');
+
+const inputs=[...document.querySelectorAll('[data-k]')];
+const notes=document.getElementById('notes');
+inputs.forEach(el=>{const v=S[el.dataset.k];if(v!==undefined){el.type==='checkbox'?el.checked=v:el.value=v}});
+notes.value=S.notes||'';
+
+const val=k=>{const v=S[k];return v===undefined||v===''?'':v};
+const n=k=>{if(k==='m3-z'){const a=n('m3-dz');return a!==null?a:(String(val('m3-rest')).startsWith('yes')?n('m3-t'):null)}const v=parseFloat(val(k));return isNaN(v)?null:v};
+const f1=x=>Math.round(x*10)/10;
+
+// cross-checks between readings: [text, needed keys, test -> [ok, detail]]
+const C=[
+ ['Drawer fits the blue case, left to right',['m11-w','m1-right','m1-left','m11-dw'],(w,r,l,dw)=>{const i=w-r-l;return [i-dw>=0.2,'inside '+f1(i)+', drawer '+dw+', clearance '+f1(i-dw)]}],
+ ['Drawer fits the blue case, top to bottom',['m11-h','m2-top','m3-z','m11-dh'],(h,t,z,dh)=>{const i=h-t-z;return [i-dh>=0.2,'room '+f1(i)+', drawer '+dh+', clearance '+f1(i-dh)]}],
+ ['Drawer fits the blue case, front to back',['m11-d','m1-back','m11-dl'],(d,bk,dl)=>{const room=(d-bk)-(dl-5);return [room>=0&&room<25,'drawer '+dl+' long, inside depth '+f1(d-bk)+'; with its front 5 ahead of the case (it rests on the curved front bar) there is '+f1(room)+' behind it (model: 12.8)']}],
+ ['Windows end below the roof',['m4-z0','m4-ht','m11-h','m2-top'],(z,ht,h,t)=>[z+ht<h-t,'window top at '+f1(z+ht)+', roof starts at '+f1(h-t)]],
+ ['Windows fit in the wall length',['m4-front','m4-len','m4-post','m11-d'],(fr,l,p,d)=>{const e=fr+3*l+2*p;return [e<d,'windows end at '+f1(e)+' of '+d]}],
+ ['Stop blocks miss the finger hole walls',['m6-x','m6-l','m9-w','m7-wall'],(x,l,w,t)=>{const g=x-l/2-(w/2+t);return [g>0,'gap '+f1(g)+' between block and finger hole wall']}],
+ ['Stop blocks can catch the drawer',['m6-h','m11-h','m2-top','m3-z','m11-dh'],(sh,h,t,z,dh)=>{const c=h-t-z-dh;return [sh>c,'block '+sh+' high, gap above the drawer '+f1(c)]}],
+ ['Front tabs of two cases do not hit each other',['m5-tyl','m5-twl','m5-tyr'],(yl,wl,yr)=>[yl+wl<=yr,'left tab ends at '+f1(yl+wl)+', right tab starts at '+yr]],
+ ['Back plates of two cases do not hit each other',['m5-pbr','m5-pt','m5-pbl'],(br,t,bl)=>[bl>=br+t,'right plate ends '+f1(br+t)+' from the back, left plate starts '+bl]],
+ ['Finger hole floor is inside the drawer',['m9-z0','m11-dh'],(z,dh)=>[z>0&&z<dh,'floor at '+z+' of '+dh]],
+ ['Divider fits the drawer',['m10-len','m10-ht','m11-dw','m7-wall','m11-dh'],(l,ht,dw,wt,dh)=>{const i=dw-2*wt;return [l<i&&ht<dh,'length '+l+' in '+f1(i)+', height '+ht+' in '+dh]}],
+ ['Divider fits its groove',['m10-gap','m10-t'],(g,t)=>[g>t,'gap '+g+', divider '+t+', clearance '+f1(g-t)]],
+ ['Grooves are inside the drawer',['m10-s3','m11-dl','m8-t'],(s,dl,t)=>[s<dl-t,'last slot at '+s+' of '+f1(dl-t)]]
+];
+
+function render(){
+  let done=0;
+  M.forEach(m=>{
+    m.f.forEach(([k,,v])=>{
+      const x=n(m.id+'-'+k),w=document.getElementById('w-'+m.id+'-'+k);
+      w.textContent=x===null?'':x<=0?'Must be above 0.':(x<v/3||x>v*3)?'Very different from the guess: please measure again.':'';
+    });
+    const ok=m.f.filter(f=>!f[4]).every(([k])=>val(m.id+'-'+k)!=='');
+    if(ok)done++;
+    document.getElementById(m.id).classList.toggle('done',ok);
+  });
+  document.getElementById('count').textContent=done+' of '+M.length;
+  document.getElementById('fill').style.width=(done/M.length*100)+'%';
+
+  const res=C.map(([t,ks,fn])=>{
+    const xs=ks.map(n);
+    if(xs.some(x=>x===null))return {t,s:'wait',d:'needs '+ks.filter((k,i)=>xs[i]===null).map(k=>k.split('-')[0].toUpperCase()).filter((x,i,a)=>a.indexOf(x)===i).join(', ')};
+    const [ok,d]=fn(...xs);return {t,s:ok?'ok':'bad',d};
+  });
+  const ce=document.getElementById('checks');
+  ce.innerHTML='';
+  res.forEach(r=>{
+    const li=document.createElement('li');li.className=r.s;
+    const b=document.createElement('b');b.textContent=r.s==='ok'?'OK':r.s==='bad'?'Check again':'Waiting';
+    li.append(b,' '+r.t+': '+r.d);ce.append(li);
+  });
+
+  const lines=['Mftlong drawer measurements (mm)'];
+  M.forEach(m=>{
+    const parts=m.f.filter(([k])=>val(m.id+'-'+k)!=='').map(([k,l])=>l+' '+val(m.id+'-'+k));
+    (m.sel||[]).forEach(([k,l])=>{if(val(m.id+'-'+k))parts.push(l+': '+val(m.id+'-'+k))});
+    const ph=S[m.id+'-photo']?' [photo]':'';
+    lines.push(m.id.toUpperCase()+' '+m.t+': '+(parts.length?parts.join('; '):'not measured')+ph);
+  });
+  const bad=res.filter(r=>r.s==='bad');
+  if(bad.length)lines.push('Checks failing: '+bad.map(r=>r.t+' ('+r.d+')').join('; '));
+  if((S.notes||'').trim())lines.push('Notes: '+S.notes.trim());
+  document.getElementById('out').textContent=lines.join('\n');
+}
+inputs.forEach(el=>el.addEventListener(el.type==='checkbox'?'change':'input',()=>{
+  S[el.dataset.k]=el.type==='checkbox'?el.checked:el.value;save();render();
+}));
+notes.addEventListener('input',()=>{S.notes=notes.value;save();render()});
+const msg=document.getElementById('msg');
+document.getElementById('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(document.getElementById('out').textContent);msg.textContent='Copied. Paste it in the chat.'}
+  catch(e){msg.textContent='Copy was blocked: select the text below and copy it.'}
+});
+let undo=null;
+document.getElementById('clear').addEventListener('click',()=>{
+  if(undo){S=undo;undo=null}else{undo=S;S={}}
+  inputs.forEach(el=>{const v=S[el.dataset.k];el.type==='checkbox'?el.checked=!!v:el.value=v??''});
+  notes.value=S.notes||'';save();render();
+  document.getElementById('clear').textContent=undo?'Undo clear':'Clear all';
+});
+render();
+}
+</script>
+</body>
+</html>

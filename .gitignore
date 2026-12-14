@@ -1,0 +1,30 @@
+# macOS
+.DS_Store
+._*
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Fusion / CAD temp and backup files
+*.f3d.bak
+*.tmp
+~$*
+*.lck
+
+# Claude Code local settings (may hold secrets)
+.claude/settings.local.json
+
+# Secrets
+.env
+*.pem
+*.key
+
+# Videos stay out of git (too large); keep them in Downloads or a drive
+*.mp4
+*.mov
+
+
+# Python cache
+__pycache__/
+*.pyc
