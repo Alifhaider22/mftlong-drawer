@@ -100,7 +100,8 @@ PARAMS = [
     ('D_W', '141 mm', 'mm', 'Drawer body width, outside. MEASURED (M11)'),
     ('D_H', '65 mm', 'mm', 'Drawer body height, underside to top edge. MEASURED (M11)'),
     ('D_LEN', '210 mm', 'mm', 'Drawer length, back face to front face. MEASURED (M11)'),
-    ('FP_T', '2 mm', 'mm', 'Drawer front thickness. MEASURED (M8)'),
+    ('FP_T', '2 mm', 'mm', 'Drawer front thickness at its corners. MEASURED (M8)'),
+    ('FP_BOW', 'XB_BOW', 'mm', 'Drawer front face curves forward this much in the middle, like the case front (back face straight). PHOTO 27/28'),
     ('D_FRONT', '-XB_BOW', 'mm', 'Drawer front face ahead of the roof front middle when closed (negative = behind): level with the roof corners, about 3 behind the middle. PHOTO 23'),
     ('D_YB', 'D_LEN - D_FRONT', 'mm', 'DERIVED Y of the drawer back face when closed'),
     ('CLR_SIDE', '(H_IN_W - D_W) / 2', 'mm', 'DERIVED drawer to side wall clearance per side'),
@@ -290,21 +291,21 @@ def fillet(comp, edges, radius, name):
     return f
 
 
-def bowed_outline(sk, d, y_back):
-    """Closed outline across the case width: front edge an arc (corners at y = XB_BOW, middle at y = 0),
-    straight back edge at y_back, sides at x = -+H_W/2. Every point dimensioned."""
+def bowed_outline(sk, d, y_back, xl='-H_W / 2', xr='H_W / 2', y_c='XB_BOW', x_m='0 mm', y_m='0 mm'):
+    """Closed outline: front edge an arc (corners at y = y_c, middle at (x_m, y_m)), straight back
+    edge at y_back, sides at x = xl / xr. Default: across the case width, corners at XB_BOW, middle
+    at y = 0. Every point dimensioned."""
     V = lambda e: _val(d, e)
     Pt = lambda ex, ey: adsk.core.Point3D.create(V(ex) * MM, V(ey) * MM, 0)
-    xl, xr = '-H_W / 2', 'H_W / 2'
-    arc = sk.sketchCurves.sketchArcs.addByThreePoints(Pt(xl, 'XB_BOW'), Pt('0 mm', '0 mm'), Pt(xr, 'XB_BOW'))
+    arc = sk.sketchCurves.sketchArcs.addByThreePoints(Pt(xl, y_c), Pt(x_m, y_m), Pt(xr, y_c))
     fl, fr = sorted((arc.startSketchPoint, arc.endSketchPoint), key=lambda q: q.geometry.x)
-    mp = sk.sketchPoints.add(Pt('0 mm', '0 mm'))
+    mp = sk.sketchPoints.add(Pt(x_m, y_m))
     sk.geometricConstraints.addCoincident(mp, arc)
     L = sk.sketchCurves.sketchLines
     s1 = L.addByTwoPoints(fl, Pt(xl, y_back))
     s2 = L.addByTwoPoints(s1.endSketchPoint, Pt(xr, y_back))
     L.addByTwoPoints(s2.endSketchPoint, fr)
-    for q, ex, ey in ((fl, xl, 'XB_BOW'), (fr, xr, 'XB_BOW'), (mp, '0 mm', '0 mm'),
+    for q, ex, ey in ((fl, xl, y_c), (fr, xr, y_c), (mp, x_m, y_m),
                       (s1.endSketchPoint, xl, y_back), (s2.endSketchPoint, xr, y_back)):
         _dim(sk, q, 'x', ex, d)
         _dim(sk, q, 'y', ey, d)
@@ -527,9 +528,10 @@ def stage_drawer():
     si = c.features.shellFeatures.createInput(oc, False)
     si.insideThickness = _vi('D_T')
     c.features.shellFeatures.add(si).name = 'Shell'
-    # 4 front panel
+    # 4 front panel: front face curved forward FP_BOW in the middle like the case front, back face straight (PHOTO 27/28)
     sk = sketch_xy(c, 'Front panel')
-    rect(sk, d, 'X_C - FP_W / 2', yf, 'X_C + FP_W / 2', yf + ' + FP_T')
+    bowed_outline(sk, d, yf + ' + FP_T', 'X_C - FP_W / 2', 'X_C + FP_W / 2', yf, 'X_C', yf + ' - FP_BOW')
+    print('front panel sketch fully constrained', sk.isFullyConstrained)
     extrude(c, profiles(sk).item(0), 'FP_Z0', 'FP_H', JOIN, 'Front panel', [body])
     # 5 upside-down U cut through the front panel (open at the bottom), its top corners rounded in the sketch (R_HP):
     #   a sketch round regenerates reliably; a 3D fillet here lost its edges when D_FRONT changed.
@@ -562,7 +564,7 @@ def stage_drawer():
         dm.parameter.expression = 'R_HP'
     print('U cut sketch fully constrained', sk.isFullyConstrained)
     prof = max(sk.profiles, key=lambda q: q.areaProperties().area)
-    extrude(c, prof, yf + ' - 1 mm', 'FP_T + 1 mm', CUT, 'Panel U cut', [body])
+    extrude(c, prof, yf + ' - FP_BOW - 1 mm', 'FP_T + FP_BOW + 1 mm', CUT, 'Panel U cut', [body])
     # 6 divider slots: a rib block on each wall at the front-most slot, the slot gap cut
     #   through both blocks, then all three patterned toward the back.
     #   (Two rectangles that share a line in one sketch over-constrain, so one sketch each.)
@@ -722,7 +724,7 @@ def stage_check():
     # flex test: change parameters one by one and back
     for name, test in (('H_W', '150 mm'), ('H_H', '80 mm'), ('H_D', '230 mm'), ('D_FRONT', '10 mm'),
                        ('WIN_N', '4'), ('DIV_N', '2'), ('JN_OUT', '7 mm'), ('XB_T', '1.5 mm'), ('ST_X', '30 mm'), ('HP_W', '60 mm'),
-                       ('R_CASE', '6 mm'), ('R_WIN', '5 mm'), ('XB_BOW', '5 mm'), ('H_OV', '10 mm'), ('XB_W', '18 mm'), ('R_DR', '5 mm'), ('R_HP', '5 mm')):
+                       ('R_CASE', '6 mm'), ('R_WIN', '5 mm'), ('XB_BOW', '5 mm'), ('H_OV', '10 mm'), ('XB_W', '18 mm'), ('R_DR', '5 mm'), ('R_HP', '5 mm'), ('FP_BOW', '5 mm')):
         p = d.userParameters.itemByName(name)
         old = p.expression
         p.expression = test

@@ -131,3 +131,6 @@ The rail is a plain straight guide, not a dovetail (user, 2026-12-14, photos 1.p
 ## 5h. Back plates swapped (photo 26, user, 2026-12-14)
 - Back plate distance from the case back: right (+X) 19, left (−X) 13 (was 13 / 19). Front tabs unchanged (right 18, left 13 from the front).
 - So two cases side by side lock: the neighbour's left tab sits in front of our right tab and its left plate behind our right plate.
+
+## 5i. Drawer front rounded (photos 27/28, 2026-12-14)
+- The front panel of the clear drawer curves forward like the case front: about 3 in the middle (`FP_BOW` = `XB_BOW`), corners level with the roof corners. Size estimated from the photo, not measured.

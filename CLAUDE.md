@@ -6,7 +6,7 @@ listed as 220 × 145 × 70 mm outside). The goal is an accurate 3D model, made f
 
 ## Status (2026-12-14)
 - The user's caliper values (M1–M9, M11), the rounds and curves (photos 10–14) and the roof top with the MFTLONG logo (photos 15–16) are in the model; all checks pass.
-- **Saved** in Fusion (user asked, 2026-12-14): project "MFTLONG box", document **"Mftlong drawer"** (now version 5), next to the user's older "Model V1".
+- **Saved** in Fusion (user asked, 2026-12-14): project "MFTLONG box", document **"Mftlong drawer"** (now version 6), next to the user's older "Model V1".
 - Front fixed from photos 17–22: the roof and a front bottom plate reach `H_OV` 13 ahead of the side walls (the drawer front sticks out between them); their front edges curve only `XB_BOW` 3; the side wall front edges are square.
 - To change the saved model: activate it, run `reset`, `housing`, `drawer`, `divider` (it clears the document and rebuilds it), check, then save a new version. Test changes first in a `new` document.
 - Open points: front tabs of two joined cases overlap 1 mm (snap or measuring error); M10 (divider and grooves), bar width, roof overhang and tab slope size not measured yet.
@@ -53,7 +53,7 @@ Links: measurement sheet artifact https://claude.ai/artifact/2kg5XZvsd13GvFCZR2L
   its front face is level with the roof corners, 3 behind the roof front middle (`D_FRONT` = `-XB_BOW`); 0.15 each side, 4.8 behind it.
   Stop blocks 4 behind the side wall fronts (`ST_Y` = `H_OV + 4`), just behind the drawer front; slide travel 190.5.
 - Finger pocket (photo 25): open at the BOTTOM of the drawer front, 71 wide (`HP_W`), 32 deep (`HP_D`); its rounded top ledge is 36 off the table (`HP_Z0` = 36 − `D_Z0`, measured from the drawer floor); above it the front is solid to the rim. Inside the drawer it is a hollow hump on the floor (cut before the shell). The U cut in the front panel is upside down (open at the bottom), its top corners rounded `R_HP`.
-  Only the roof plate corners and the back corners are rounded (`R_CASE`); the wall front edges are square.
+  The drawer front panel's front face curves forward `FP_BOW` (= `XB_BOW`) in the middle like the roof (photos 27/28), back face straight. Only the roof plate corners and the back corners are rounded (`R_CASE`); the wall front edges are square.
 - Rounds and curves (from photos 10–14, sizes estimated): case outer corners `R_CASE` 4, window corners `R_WIN` 3,
   drawer outer corners `R_DR` 3, finger pocket ledge and the U cut in the drawer front `R_HP` 8 (the U cut top corners are drawn in its sketch). The separate roof lip is gone (`TB_Y`/`TB_YL` measured from the case front).
 - Roof top (photos 15/16, sizes from the photo): raised centre panel (`RF_IN` 9.5 sides, `RF_INF` = `XB_W + 0.3` front, `RF_INB` 6 back, `RF_STEP` 0.5),
@@ -88,6 +88,7 @@ Links: measurement sheet artifact https://claude.ai/artifact/2kg5XZvsd13GvFCZR2L
 5. Export STEP (and the f3d) to `CAD/`.
 
 ## History
+- 2026-12-14: photos 27/28: the drawer front panel is rounded like the case front: its front face curves forward `FP_BOW` (= `XB_BOW`, 3) in the middle, corners where they were (level with the roof corners), back face straight; the middle now sits level with the roof front middle. `bowed_outline()` takes the corners and middle as arguments. 89 parameters; Drawer volume 162347 → 173995 mm³. All checks pass (new flex FP_BOW → 5). Saved as version 6.
 - 2026-12-14: photo 26 (user's top view): the back plates swapped sides: right 19, left 13 from the back (`JN_YB`/`JN_YBL`); the front tabs stay (right 18, left 13 from the front). Two cases side by side: plates 1 mm apart, only the known 1 mm tab overlap (340 mm³). All checks pass. Saved as version 5.
 - 2026-12-14: user: "restructure the directory, create a repo and push": `Reference Images/` → `photos/01-reference/` + `photos/02-with-scale/` with descriptive names; private GitHub repo created and pushed (URL in Links).
 - 2026-12-14: photo 25 ("orientation wrong"): the finger pocket was upside down (a U notch from the rim down). Now it opens at the bottom of the drawer front, ledge 36 off the table, hollow hump inside; `HP_TOP` and the wall trim removed (88 parameters). Drawer volume 166245 → 162347 mm³. All checks pass. Saved as version 4.
