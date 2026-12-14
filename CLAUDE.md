@@ -28,7 +28,7 @@ Mftlong drawer/
                          part = case / drawer / divider / case-and-drawer
 ```
 Photos 1–25 named in the history below were sent in the chat, not saved in the folder. The IMG numbers in docs/dimensions.md match the file names in photos/02-with-scale/.
-Links: measurement sheet artifact https://claude.ai/artifact/2kg5XZvsd13GvFCZR2L4Fq (private). Fusion: project "MFTLONG box" → "Mftlong drawer". No repo.
+Links: measurement sheet artifact https://claude.ai/artifact/2kg5XZvsd13GvFCZR2L4Fq (private). Fusion: project "MFTLONG box" → "Mftlong drawer". Repo: https://github.com/Alifhaider22/mftlong-drawer (private).
 
 ## Standing rules
 - On the measurement sheet, call the housing the **blue case** and the drawer the **clear drawer** (the user found "housing" vs "drawer" confusing); keep the wording plain.
