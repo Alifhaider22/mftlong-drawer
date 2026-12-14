@@ -134,3 +134,8 @@ The rail is a plain straight guide, not a dovetail (user, 2026-12-14, photos 1.p
 
 ## 5i. Drawer front rounded (photos 27/28, 2026-12-14)
 - The front panel of the clear drawer curves forward like the case front: about 3 in the middle (`FP_BOW` = `XB_BOW`), corners level with the roof corners. Size estimated from the photo, not measured.
+
+## 5j. Back plates from the ruler photos (photos 29/30, 2026-12-14)
+- Right (+X): back face about 11 from the case back, about 5 thick (photo 30, and photo 29 right edge).
+- Left (−X): almost at the back corner, back face about 5.5 from the case back, about 5 thick (photo 29). Replaces 5h.
+- Read from top-view photos, so ±1 mm; a caliper check is still worth doing.
