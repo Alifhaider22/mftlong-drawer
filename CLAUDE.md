@@ -17,6 +17,8 @@ Mftlong drawer/
 ├── CLAUDE.md            this write-up
 ├── .gitignore
 ├── CAD/
+│   ├── Mftlong drawer.f3d    Fusion archive of the saved model (exported by the user, version 8)
+│   ├── Mftlong drawer.step   STEP of the same model
 │   └── scripts/mftlong_drawer_cad.py   generator: builds the whole Fusion model
 ├── docs/
 │   ├── dimensions.md    all measured sizes, with the photo each came from
@@ -85,9 +87,10 @@ Links: measurement sheet artifact https://claude.ai/artifact/2kg5XZvsd13GvFCZR2L
 2. Fusion document saved as "Mftlong drawer" (done 2026-12-14).
 3. Photos moved to `photos/` with names that say what each shows (done 2026-12-14).
 4. Optional detail: window corner fillets, outer edge rounds.
-5. Export STEP (and the f3d) to `CAD/`.
+5. STEP and f3d exported to `CAD/` (2026-12-14, version 8); re-export after each saved change.
 
 ## History
+- 2026-12-14: f3d and STEP exports (version 8) added to `CAD/` and pushed.
 - 2026-12-14: user's Fusion measurements (screenshots 31/32): case back to the back L ribs 6 → 3 (`RF_INB`), case back to the front L rib front face 204.7 → 203.5 (`RF_INF` 15.3 → 16.5, a plain number now). Stacking still clean. All checks pass. Saved as version 8.
 - 2026-12-14: photos 29/30 ("both backside rails not correct"): back plates read from the ruler photos: right back face 11, left 5.5 from the case back (were 19 / 13), both 5 thick; left still behind right (0.5 gap, the cases lock). At 19 the right plate had overlapped the last window; now clear (Housing 146201.6 → 146143.5). All checks and the side-by-side test pass. Saved as version 7.
 - 2026-12-14: photos 27/28: the drawer front panel is rounded like the case front: its front face curves forward `FP_BOW` (= `XB_BOW`, 3) in the middle, corners where they were (level with the roof corners), back face straight; the middle now sits level with the roof front middle. `bowed_outline()` takes the corners and middle as arguments. 89 parameters; Drawer volume 162347 → 173995 mm³. All checks pass (new flex FP_BOW → 5). Saved as version 6.
