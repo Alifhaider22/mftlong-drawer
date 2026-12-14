@@ -139,3 +139,7 @@ The rail is a plain straight guide, not a dovetail (user, 2026-12-14, photos 1.p
 - Right (+X): back face about 11 from the case back, about 5 thick (photo 30, and photo 29 right edge).
 - Left (−X): almost at the back corner, back face about 5.5 from the case back, about 5 thick (photo 29). Replaces 5h.
 - Read from top-view photos, so ±1 mm; a caliper check is still worth doing.
+
+## 5k. Roof centre panel and L ribs (user, 2026-12-14)
+- Case back to the back face of the back L ribs (panel back edge): 3 (`RF_INB`, was 6).
+- Case back to the front face of the front L ribs: 203.5, so the panel front edge is 16.5 from the roof front (`RF_INF`, was 15.3).

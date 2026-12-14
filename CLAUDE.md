@@ -6,7 +6,7 @@ listed as 220 × 145 × 70 mm outside). The goal is an accurate 3D model, made f
 
 ## Status (2026-12-14)
 - The user's caliper values (M1–M9, M11), the rounds and curves (photos 10–14) and the roof top with the MFTLONG logo (photos 15–16) are in the model; all checks pass.
-- **Saved** in Fusion (user asked, 2026-12-14): project "MFTLONG box", document **"Mftlong drawer"** (now version 7), next to the user's older "Model V1".
+- **Saved** in Fusion (user asked, 2026-12-14): project "MFTLONG box", document **"Mftlong drawer"** (now version 8), next to the user's older "Model V1".
 - Front fixed from photos 17–22: the roof and a front bottom plate reach `H_OV` 13 ahead of the side walls (the drawer front sticks out between them); their front edges curve only `XB_BOW` 3; the side wall front edges are square.
 - To change the saved model: activate it, run `reset`, `housing`, `drawer`, `divider` (it clears the document and rebuilds it), check, then save a new version. Test changes first in a `new` document.
 - Open points: front tabs of two joined cases overlap 1 mm (snap or measuring error); M10 (divider and grooves), bar width, roof overhang and tab slope size not measured yet.
@@ -56,7 +56,7 @@ Links: measurement sheet artifact https://claude.ai/artifact/2kg5XZvsd13GvFCZR2L
   The drawer front panel's front face curves forward `FP_BOW` (= `XB_BOW`) in the middle like the roof (photos 27/28), back face straight. Only the roof plate corners and the back corners are rounded (`R_CASE`); the wall front edges are square.
 - Rounds and curves (from photos 10–14, sizes estimated): case outer corners `R_CASE` 4, window corners `R_WIN` 3,
   drawer outer corners `R_DR` 3, finger pocket ledge and the U cut in the drawer front `R_HP` 8 (the U cut top corners are drawn in its sketch). The separate roof lip is gone (`TB_Y`/`TB_YL` measured from the case front).
-- Roof top (photos 15/16, sizes from the photo): raised centre panel (`RF_IN` 9.5 sides, `RF_INF` = `XB_W + 0.3` front, `RF_INB` 6 back, `RF_STEP` 0.5),
+- Roof top (photos 15/16, sizes from the photo): raised centre panel (`RF_IN` 9.5 sides, `RF_INF` 16.5 front, `RF_INB` 3 back (user, 2026-12-14), `RF_STEP` 0.5),
   4 L ribs at its corners (`LC_L` 12, `LC_W` 2, `LC_H` 1.5; the front ones sit just behind the front bar of a case stacked on top),
   logo plate `LOGO_W` 76 × `LOGO_H` 21 at `LOGO_Y` 32 from the front, raised `LOGO_T` 0.3, with raised (`LOGO_REL` 0.4) MFTLONG letters (Times New Roman bold, `LOGO_TXT` 7), emblem ring `LOGO_EMB` 9.5 and ®, reading from the front;
   dimple `GATE_D` 4 at `GATE_Y` 96. The emblem is a plain ring (the real bird mark is not modelled). Case height over the ribs is 73.
@@ -88,6 +88,7 @@ Links: measurement sheet artifact https://claude.ai/artifact/2kg5XZvsd13GvFCZR2L
 5. Export STEP (and the f3d) to `CAD/`.
 
 ## History
+- 2026-12-14: user's Fusion measurements (screenshots 31/32): case back to the back L ribs 6 → 3 (`RF_INB`), case back to the front L rib front face 204.7 → 203.5 (`RF_INF` 15.3 → 16.5, a plain number now). Stacking still clean. All checks pass. Saved as version 8.
 - 2026-12-14: photos 29/30 ("both backside rails not correct"): back plates read from the ruler photos: right back face 11, left 5.5 from the case back (were 19 / 13), both 5 thick; left still behind right (0.5 gap, the cases lock). At 19 the right plate had overlapped the last window; now clear (Housing 146201.6 → 146143.5). All checks and the side-by-side test pass. Saved as version 7.
 - 2026-12-14: photos 27/28: the drawer front panel is rounded like the case front: its front face curves forward `FP_BOW` (= `XB_BOW`, 3) in the middle, corners where they were (level with the roof corners), back face straight; the middle now sits level with the roof front middle. `bowed_outline()` takes the corners and middle as arguments. 89 parameters; Drawer volume 162347 → 173995 mm³. All checks pass (new flex FP_BOW → 5). Saved as version 6.
 - 2026-12-14: photo 26 (user's top view): the back plates swapped sides: right 19, left 13 from the back (`JN_YB`/`JN_YBL`); the front tabs stay (right 18, left 13 from the front). Two cases side by side: plates 1 mm apart, only the known 1 mm tab overlap (340 mm³). All checks pass. Saved as version 5.

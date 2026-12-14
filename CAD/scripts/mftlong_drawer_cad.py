@@ -48,8 +48,8 @@ PARAMS = [
     ('XB_BOW', '3 mm', 'mm', 'Front edge curve of the bottom plate and the roof: the middle is this much ahead of the corners. PHOTO 15/16 top view, 22'),
     # roof top (PHOTO 15/16.png, ruler; sizes from the photo, not calipered)
     ('RF_IN', '9.5 mm', 'mm', 'Roof top: side edge to the raised centre panel. PHOTO 15/16'),
-    ('RF_INF', 'XB_W + 0.3 mm', 'mm', 'Roof top: front edge to the centre panel; its front L ribs sit just behind the front bottom plate of a case stacked on top. PHOTO ~13'),
-    ('RF_INB', '6 mm', 'mm', 'Roof top: back edge to the centre panel. PHOTO 15'),
+    ('RF_INF', '16.5 mm', 'mm', 'Roof top: roof front edge to the centre panel and its front L ribs (case back to the rib front face = 203.5, user 2026-12-14); the ribs sit just behind the front bottom plate (XB_W) of a case stacked on top'),
+    ('RF_INB', '3 mm', 'mm', 'Roof top: case back to the centre panel and the back face of its back L ribs. User 2026-12-14 (was 6 from photo 15)'),
     ('RF_STEP', '0.5 mm', 'mm', 'Roof top: centre panel raised above the border. ASSUMED'),
     ('LC_L', '12 mm', 'mm', 'Roof top: leg length of the L ribs at the 4 panel corners. PHOTO 15/16'),
     ('LC_W', '2 mm', 'mm', 'Roof top: L rib width. PHOTO'),
