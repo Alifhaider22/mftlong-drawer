@@ -45,6 +45,7 @@ PARAMS = [
     # bar across the open bottom at the front
     ('XB_W', '15 mm', 'mm', 'Front bottom plate: roof front line to its straight back edge, just behind the side wall fronts (must be more than H_OV). PHOTO 4, not measured (M3)'),
     ('XB_T', '2 mm', 'mm', 'Front bottom bar thickness. MEASURED (M3)'),
+    ('XB_R', '3.139 mm', 'mm', 'Front corners of the front bottom plate, seen from above (the plate on the table). User, Fusion version 14, 2026-12-15'),
     ('XB_BOW', '3 mm', 'mm', 'Front edge curve of the bottom plate and the roof: the middle is this much ahead of the corners. PHOTO 15/16 top view, 22'),
     # roof top (PHOTO 15/16.png, ruler; sizes from the photo, not calipered)
     ('RF_IN', '9.5 mm', 'mm', 'Roof top: side edge to the raised centre panel. PHOTO 15/16'),
@@ -389,6 +390,10 @@ def stage_housing():
     bowed_outline(sk, d, 'XB_W')
     print('crossbar sketch fully constrained', sk.isFullyConstrained)
     extrude(c, profiles(sk).item(0), None, 'XB_T', JOIN, 'Front crossbar', [body])
+    fillet(c, [e for e in lin_edges(body, 'z', {}) if abs(abs(e.startVertex.geometry.x) - V('H_W / 2') * MM) < 1e-4
+               and abs(e.startVertex.geometry.y - V('XB_BOW') * MM) < 1e-4
+               and max(e.startVertex.geometry.z, e.endVertex.geometry.z) < V('XB_T + 0.1 mm') * MM],
+           'XB_R', 'Bottom plate corners')
     # 6 drawer stops under the top plate (pair, patterned across)
     sk = sketch_xy(c, 'Stop')
     rect(sk, d, '-ST_X - ST_L / 2', 'ST_Y', '-ST_X + ST_L / 2', 'ST_Y + ST_W')

@@ -5,9 +5,9 @@ A stacking parts drawer: a blue housing with a clear pull-out drawer (Alibaba ty
 listed as 220 × 145 × 70 mm outside). The goal is an accurate 3D model, made from photos with a ruler in them.
 
 ## Status (2026-12-15)
-- Drawer top collar and middle front plate added from photos 31–37 (2026-12-15); saved as version 9. The f3d/STEP in `CAD/` are still version 8 and need exporting again.
+- Drawer top collar and middle front plate added from photos 31–37 (2026-12-15). The user then rounded the front corners of the case's bottom plate in Fusion (`XB_R` 3.139, now also in the script); saved model is version 14, and the f3d/STEP in `CAD/` are version 14.
 - The user's caliper values (M1–M9, M11), the rounds and curves (photos 10–14) and the roof top with the MFTLONG logo (photos 15–16) are in the model; all checks pass.
-- **Saved** in Fusion (user asked, 2026-12-14): project "MFTLONG box", document **"Mftlong drawer"** (now version 9), next to the user's older "Model V1".
+- **Saved** in Fusion (user asked, 2026-12-14): project "MFTLONG box", document **"Mftlong drawer"** (now version 14), next to the user's older "Model V1".
 - Front fixed from photos 17–22: the roof and a front bottom plate reach `H_OV` 13 ahead of the side walls (the drawer front sticks out between them); their front edges curve only `XB_BOW` 3; the side wall front edges are square.
 - To change the saved model: activate it, run `reset`, `housing`, `drawer`, `divider` (it clears the document and rebuilds it), check, then save a new version. Test changes first in a `new` document.
 - Open points: front tabs of two joined cases overlap 1 mm (snap or measuring error); M10 (divider and grooves), bar width, roof overhang and tab slope size not measured yet.
@@ -18,7 +18,7 @@ Mftlong drawer/
 ├── CLAUDE.md            this write-up
 ├── .gitignore
 ├── CAD/
-│   ├── Mftlong drawer.f3d    Fusion archive of the saved model (exported by the user, version 8)
+│   ├── Mftlong drawer.f3d    Fusion archive of the saved model (version 14)
 │   ├── Mftlong drawer.step   STEP of the same model
 │   └── scripts/mftlong_drawer_cad.py   generator: builds the whole Fusion model
 ├── docs/
@@ -51,7 +51,7 @@ Links: measurement sheet artifact https://claude.ai/artifact/2kg5XZvsd13GvFCZR2L
 - Divider: rigid to the drawer in slot `DIV_SLOT`.
 - "Housing:2" with rigid joint "Side join" is a second housing placed beside the first to test the side joint.
 - Front (photos 17–22): roof plate over the full depth `H_D` 220 with a front edge curved `XB_BOW` 3; side walls and back wall start `H_OV` 13 behind the roof front (windows `WIN_Y0` from the wall front);
-  front bottom plate under the drawer front: same curved front edge, straight back edge at `XB_W` 15, 2 thick.
+  front bottom plate under the drawer front: same curved front edge, straight back edge at `XB_W` 15, 2 thick, front corners rounded `XB_R` 3.139 (user's fillet in Fusion, 2026-12-15).
 - Drawer fit (photo 23–24): the drawer front stands on the bottom plate (`FP_Z0` = `XB_T`), so the drawer floor is at `D_Z0` = `XB_T + FP_DROP` = 4 and the rim is 0.5 under the roof (`CLR_TOP`);
   its front face is level with the roof corners, 3 behind the roof front middle (`D_FRONT` = `-XB_BOW`); 0.15 each side, 4.8 behind it.
   Stop blocks 4 behind the side wall fronts (`ST_Y` = `H_OV + 4`), just behind the drawer front; slide travel 188.5 (the back wall is `COL_OUT` inside the back collar).
@@ -91,9 +91,10 @@ Links: measurement sheet artifact https://claude.ai/artifact/2kg5XZvsd13GvFCZR2L
 2. Fusion document saved as "Mftlong drawer" (done 2026-12-14).
 3. Photos moved to `photos/` with names that say what each shows (done 2026-12-14).
 4. Optional detail: window corner fillets, outer edge rounds.
-5. STEP and f3d exported to `CAD/` (2026-12-14, version 8); re-export after each saved change.
+5. STEP and f3d exported to `CAD/` (2026-12-15, version 14); re-export after each saved change.
 
 ## History
+- 2026-12-15: user added a fillet on the front corners of the case's bottom plate (radius 3.139, Fusion "Fillet3"), saved as version 14. Added to the script as `XB_R` ("Bottom plate corners", 91 parameters); a new-document build gives the same Housing volume (146250.8 mm³). f3d and STEP exported from version 14 and pushed.
 - 2026-12-15: user: the drawer has a top collar (2 out, 2 thick) on the sides, the back and the front ends, and the front plate was wrong (photos 31–37 + vendor picture). Added `COL_OUT`, `COL_T`, `D_WI`; the front is now one 2 mm plate only over the finger pocket (`FP_W` = 75), level with the collar face, curved, from the table to the rim; `FP_T`, `FP_H` removed (90 parameters). Assumed 141/210 are over the collar. Drawer volume 173995 → 153473 mm³. New document: all checks pass (20 flex tests, controls collide). Rebuilt into the saved model, saved as version 9.
 - 2026-12-14: f3d and STEP exports (version 8) added to `CAD/` and pushed.
 - 2026-12-14: user's Fusion measurements (screenshots 31/32): case back to the back L ribs 6 → 3 (`RF_INB`), case back to the front L rib front face 204.7 → 203.5 (`RF_INF` 15.3 → 16.5, a plain number now). Stacking still clean. All checks pass. Saved as version 8.
