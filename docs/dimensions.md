@@ -143,3 +143,8 @@ The rail is a plain straight guide, not a dovetail (user, 2026-12-14, photos 1.p
 ## 5k. Roof centre panel and L ribs (user, 2026-12-14)
 - Case back to the back face of the back L ribs (panel back edge): 3 (`RF_INB`, was 6).
 - Case back to the front face of the front L ribs: 203.5, so the panel front edge is 16.5 from the roof front (`RF_INF`, was 15.3).
+
+## 5l. Drawer top collar and middle front plate (photos 31–37, user, 2026-12-15)
+- Top collar: a lip 2 out from the drawer walls (`COL_OUT`) and 2 thick (`COL_T`), on both sides, the back and the two ends of the front. Collar corners rounded `R_DR + COL_OUT` = 5.
+- Front: only the middle, over the finger pocket, is one plate (`FP_W` = `HP_W + 2 D_T` = 75 wide). Its face is level with the collar face and curves forward `FP_BOW` 3; the back face is straight. It runs from the table (`FP_Z0`) to the rim, with no collar on top. The finger pocket U cut leaves a 2 wide leg each side, down to the table: these are the thin "fins" in photos 33/34/37. The front ends beside it are the plain body wall with the collar on top.
+- Read as: the measured 141 width and 210 length are over the collar (the drawer has to fit the 141.3 inside of the case). So the body walls are 137 wide and 206 long. Replaces the 140 wide front panel (old `FP_W`, `FP_H`, `FP_T`).

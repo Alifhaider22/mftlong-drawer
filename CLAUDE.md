@@ -4,9 +4,10 @@
 A stacking parts drawer: a blue housing with a clear pull-out drawer (Alibaba type "F02#",
 listed as 220 × 145 × 70 mm outside). The goal is an accurate 3D model, made from photos with a ruler in them.
 
-## Status (2026-12-14)
+## Status (2026-12-15)
+- Drawer top collar and middle front plate added from photos 31–37 (2026-12-15); saved as version 9. The f3d/STEP in `CAD/` are still version 8 and need exporting again.
 - The user's caliper values (M1–M9, M11), the rounds and curves (photos 10–14) and the roof top with the MFTLONG logo (photos 15–16) are in the model; all checks pass.
-- **Saved** in Fusion (user asked, 2026-12-14): project "MFTLONG box", document **"Mftlong drawer"** (now version 8), next to the user's older "Model V1".
+- **Saved** in Fusion (user asked, 2026-12-14): project "MFTLONG box", document **"Mftlong drawer"** (now version 9), next to the user's older "Model V1".
 - Front fixed from photos 17–22: the roof and a front bottom plate reach `H_OV` 13 ahead of the side walls (the drawer front sticks out between them); their front edges curve only `XB_BOW` 3; the side wall front edges are square.
 - To change the saved model: activate it, run `reset`, `housing`, `drawer`, `divider` (it clears the document and rebuilds it), check, then save a new version. Test changes first in a `new` document.
 - Open points: front tabs of two joined cases overlap 1 mm (snap or measuring error); M10 (divider and grooves), bar width, roof overhang and tab slope size not measured yet.
@@ -46,16 +47,19 @@ Links: measurement sheet artifact https://claude.ai/artifact/2kg5XZvsd13GvFCZR2L
   front crossbar across the bottom (`XB_W`, `XB_T`); two drawer stops under the top plate near the front (`ST_*`);
   side joint on both sides: a short tab at the top of each front corner (`TB_*`, at the top-plate level) and a tall plate at each back corner (`JN_*`).
   The left (−X) tab is further forward than the right tab, and the left plate (`JN_YBL` 5.5, almost at the corner) is further back than the right plate (`JN_YB` 11) (photos 29/30). So on two boxes side by side the neighbour's left tab sits in front of our right tab and its left plate just behind our right plate (0.5 mm gap): our tab and plate are held between them (gap `JN_GAP`). Boxes stack by just sitting on top (user, 2026-12-14).
-- Drawer: slider joint "Drawer slide", rides on the crossbar (`D_Z0` = `XB_T`), stopped by the stops; limit 199.9 mm (a plain number, recomputed by the divider stage).
+- Drawer: slider joint "Drawer slide", rides on the crossbar (`D_Z0` = `XB_T`), stopped by the stops; limit 188.5 mm (a plain number, recomputed by the divider stage).
 - Divider: rigid to the drawer in slot `DIV_SLOT`.
 - "Housing:2" with rigid joint "Side join" is a second housing placed beside the first to test the side joint.
 - Front (photos 17–22): roof plate over the full depth `H_D` 220 with a front edge curved `XB_BOW` 3; side walls and back wall start `H_OV` 13 behind the roof front (windows `WIN_Y0` from the wall front);
   front bottom plate under the drawer front: same curved front edge, straight back edge at `XB_W` 15, 2 thick.
 - Drawer fit (photo 23–24): the drawer front stands on the bottom plate (`FP_Z0` = `XB_T`), so the drawer floor is at `D_Z0` = `XB_T + FP_DROP` = 4 and the rim is 0.5 under the roof (`CLR_TOP`);
   its front face is level with the roof corners, 3 behind the roof front middle (`D_FRONT` = `-XB_BOW`); 0.15 each side, 4.8 behind it.
-  Stop blocks 4 behind the side wall fronts (`ST_Y` = `H_OV + 4`), just behind the drawer front; slide travel 190.5.
+  Stop blocks 4 behind the side wall fronts (`ST_Y` = `H_OV + 4`), just behind the drawer front; slide travel 188.5 (the back wall is `COL_OUT` inside the back collar).
 - Finger pocket (photo 25): open at the BOTTOM of the drawer front, 71 wide (`HP_W`), 32 deep (`HP_D`); its rounded top ledge is 36 off the table (`HP_Z0` = 36 − `D_Z0`, measured from the drawer floor); above it the front is solid to the rim. Inside the drawer it is a hollow hump on the floor (cut before the shell). The U cut in the front panel is upside down (open at the bottom), its top corners rounded `R_HP`.
-  The drawer front panel's front face curves forward `FP_BOW` (= `XB_BOW`) in the middle like the roof (photos 27/28), back face straight. Only the roof plate corners and the back corners are rounded (`R_CASE`); the wall front edges are square.
+  Top collar (2026-12-15): a lip `COL_OUT` 2 out and `COL_T` 2 thick at the rim, on the sides, the back and both front ends, corners `R_DR + COL_OUT`. `D_W` 141 and `D_LEN` 210 are over the collar, so the walls are 137 × 206 (`D_WI` = inside width).
+  Middle front plate: only over the finger pocket (`FP_W` = `HP_W + 2 D_T` = 75). One 2 mm plate whose face is level with the collar face and curves forward `FP_BOW` (= `XB_BOW`) in the middle; back face straight. It runs from the table (`FP_Z0`) to the rim with no collar, and the U cut leaves a 2 mm leg each side down to the table. The front ends beside it are the body wall with the collar.
+  Build order: body box, front plate block, corner fillets, pocket cut (also the U cut), scoop fillet, shell, front plate fill (straight back face), collar ring, collar gap over the plate, collar corner fillets, ribs.
+  Only the roof plate corners and the back corners are rounded (`R_CASE`); the wall front edges are square.
 - Rounds and curves (from photos 10–14, sizes estimated): case outer corners `R_CASE` 4, window corners `R_WIN` 3,
   drawer outer corners `R_DR` 3, finger pocket ledge and the U cut in the drawer front `R_HP` 8 (the U cut top corners are drawn in its sketch). The separate roof lip is gone (`TB_Y`/`TB_YL` measured from the case front).
 - Roof top (photos 15/16, sizes from the photo): raised centre panel (`RF_IN` 9.5 sides, `RF_INF` 16.5 front, `RF_INB` 3 back (user, 2026-12-14), `RF_STEP` 0.5),
@@ -64,18 +68,18 @@ Links: measurement sheet artifact https://claude.ai/artifact/2kg5XZvsd13GvFCZR2L
   dimple `GATE_D` 4 at `GATE_Y` 96. The emblem is a plain ring (the real bird mark is not modelled). Case height over the ribs is 73.
 - The `pair` stage (second case + "Side join") is a test only: run it, check, then delete Housing:2/3, the joint and the "Join points" sketch (the joint fails when H_W or JN_OUT change). The saved model has only Housing, Drawer, Divider.
 - Sketch dimensions run from a fixed anchor point about 1000 mm away (one per dimension), never from the origin: an origin distance can flip sides when a value passes through zero. `rect()` adds square-corner rules itself (Fusion adds none with deferred compute).
-- Checks (2026-12-14, new document): 0 unhealthy; no interference closed or 50/100/150/199.9 mm out; drawer 2 mm past the stops hits them (positive control);
+- Checks (2026-12-15, new document): 0 unhealthy; no interference closed or 50/100/150/188.5 mm out; drawer 2 mm past the stops hits them (positive control);
   stacking: a case and drawer on the roof clear the ribs and logo (controls: ribs 2.5 high, or front ribs under the bar, both hit);
-  15 flex tests (incl. R_CASE, R_WIN, XB_BOW, R_DR, R_HP) restore every volume; positive control: drawer front pushed back onto the case front hits the curved bar (464 mm³), then restores; two joined housings do not touch, and `JN_CLR` = −0.5 makes them collide (positive control).
+  20 flex tests (incl. R_CASE, R_WIN, XB_BOW, R_DR, R_HP, FP_BOW, COL_OUT, COL_T) restore every volume; positive control: drawer front pushed back onto the case front hits the curved bar (464 mm³), then restores; two joined housings do not touch, and `JN_CLR` = −0.5 makes them collide (positive control).
 
 ## Main sizes (mm), measured 2026-12-14
 - Blue case: 146 wide (156 over the tabs) × 220 deep (+2 roof overhang) × 71.5 high; walls right 2.5, left 2.2, back 2.2; roof 2.
 - Front bottom bar 2 thick (15 wide, photo). Windows 47 × 48, strip 14.5, 11.7 off the table, first 15.5 from the front.
 - Side joint, both sides, from the table up to 68: front tab 5 out (right 7 wide with a slope, left 6), 18 / 13 from the roof edge; back plate 5 out × 5 thick, 11 (right) / 5.5 (left) from the back (photos 29/30, ruler top view).
 - Stop blocks 11 × 3 × 4, centres 38 from the middle, 4 from the front.
-- Clear drawer: 210 long × 141 wide × 65 high body, walls 2; front 140 × 65 × 2, down to the table; finger pocket 71 wide, 32 deep, open at the bottom, its top 36 off the table.
+- Clear drawer: 210 long × 141 wide over the collar (walls 206 × 137) × 65 high, walls 2; collar 2 out × 2 thick; middle front plate 75 wide × 2, from the table to the rim; finger pocket 71 wide, 32 deep, open at the bottom, its top 36 off the table.
 - Rounds (photo estimates): case corners 4, windows 3, drawer corners 3, finger hole 8; front bar bows 3 forward.
-- Fit (derived): 0.15 per side, 0.5 above the drawer, 4.8 behind it when closed; slide travel 190.5.
+- Fit (derived): 0.15 per side (collar to case wall), 0.5 above the drawer, 4.8 behind it when closed; slide travel 188.5.
 - Assumed so the measured parts work together: the drawer front rests against the front bar (`D_FRONT` = `FP_T`); the stop blocks catch the drawer's back wall.
 
 ## Done
@@ -90,6 +94,7 @@ Links: measurement sheet artifact https://claude.ai/artifact/2kg5XZvsd13GvFCZR2L
 5. STEP and f3d exported to `CAD/` (2026-12-14, version 8); re-export after each saved change.
 
 ## History
+- 2026-12-15: user: the drawer has a top collar (2 out, 2 thick) on the sides, the back and the front ends, and the front plate was wrong (photos 31–37 + vendor picture). Added `COL_OUT`, `COL_T`, `D_WI`; the front is now one 2 mm plate only over the finger pocket (`FP_W` = 75), level with the collar face, curved, from the table to the rim; `FP_T`, `FP_H` removed (90 parameters). Assumed 141/210 are over the collar. Drawer volume 173995 → 153473 mm³. New document: all checks pass (20 flex tests, controls collide). Rebuilt into the saved model, saved as version 9.
 - 2026-12-14: f3d and STEP exports (version 8) added to `CAD/` and pushed.
 - 2026-12-14: user's Fusion measurements (screenshots 31/32): case back to the back L ribs 6 → 3 (`RF_INB`), case back to the front L rib front face 204.7 → 203.5 (`RF_INF` 15.3 → 16.5, a plain number now). Stacking still clean. All checks pass. Saved as version 8.
 - 2026-12-14: photos 29/30 ("both backside rails not correct"): back plates read from the ruler photos: right back face 11, left 5.5 from the case back (were 19 / 13), both 5 thick; left still behind right (0.5 gap, the cases lock). At 19 the right plate had overlapped the last window; now clear (Housing 146201.6 → 146143.5). All checks and the side-by-side test pass. Saved as version 7.

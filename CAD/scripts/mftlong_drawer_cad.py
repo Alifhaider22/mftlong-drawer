@@ -97,22 +97,23 @@ PARAMS = [
     # ---------------- drawer = clear drawer ----------------
     ('FP_DROP', '2 mm', 'mm', 'Drawer front lower edge below the drawer underside. MEASURED (M8)'),
     ('D_Z0', 'XB_T + FP_DROP', 'mm', 'Drawer underside above the table: the drawer front stands on the bottom plate and hangs FP_DROP below the floor. PHOTO 23 (table to the lowest point of the drawer = 2, M3)'),
-    ('D_W', '141 mm', 'mm', 'Drawer body width, outside. MEASURED (M11)'),
+    ('D_W', '141 mm', 'mm', 'Drawer width over the top collar (the widest part; must fit the 141.3 inside of the case). MEASURED 141 (M11)'),
     ('D_H', '65 mm', 'mm', 'Drawer body height, underside to top edge. MEASURED (M11)'),
-    ('D_LEN', '210 mm', 'mm', 'Drawer length, back face to front face. MEASURED (M11)'),
-    ('FP_T', '2 mm', 'mm', 'Drawer front thickness at its corners. MEASURED (M8)'),
-    ('FP_BOW', 'XB_BOW', 'mm', 'Drawer front face curves forward this much in the middle, like the case front (back face straight). PHOTO 27/28'),
+    ('D_LEN', '210 mm', 'mm', 'Drawer length over the collar: back collar to the front plate ends. MEASURED (M11)'),
+    ('COL_OUT', '2 mm', 'mm', 'Top collar: how far it sticks out of the drawer walls (sides, back, front ends). User 2026-12-15'),
+    ('COL_T', '2 mm', 'mm', 'Top collar thickness (height). User 2026-12-15'),
+    ('FP_BOW', 'XB_BOW', 'mm', 'Middle front plate: its face curves forward this much in the middle, like the case front. PHOTO 27/28'),
     ('D_FRONT', '-XB_BOW', 'mm', 'Drawer front face ahead of the roof front middle when closed (negative = behind): level with the roof corners, about 3 behind the middle. PHOTO 23'),
     ('D_YB', 'D_LEN - D_FRONT', 'mm', 'DERIVED Y of the drawer back face when closed'),
     ('CLR_SIDE', '(H_IN_W - D_W) / 2', 'mm', 'DERIVED drawer to side wall clearance per side'),
     ('CLR_TOP', 'H_H - H_TP - D_Z0 - D_H', 'mm', 'DERIVED drawer top edge to roof clearance'),
     ('CLR_BACK', 'H_D - H_TB - D_YB', 'mm', 'DERIVED drawer back to back wall gap when closed'),
     ('D_T', '2 mm', 'mm', 'Drawer wall and floor thickness. MEASURED (M7)'),
-    ('R_DR', '3 mm', 'mm', 'Drawer outer corner round, seen from above. PHOTO 12/13.png'),
-    ('FP_W', '140 mm', 'mm', 'Drawer front width. MEASURED (M8)'),
-    ('FP_H', '65 mm', 'mm', 'Drawer front height. MEASURED (M8)'),
+    ('D_WI', 'D_W - 2 * (COL_OUT + D_T)', 'mm', 'DERIVED drawer inside width'),
+    ('R_DR', '3 mm', 'mm', 'Drawer wall outer corner round, seen from above (the collar corners get R_DR + COL_OUT). PHOTO 12/13.png'),
     ('FP_Z0', 'D_Z0 - FP_DROP', 'mm', 'DERIVED drawer front lower edge above the table'),
     ('HP_W', '71 mm', 'mm', 'Finger hole inside width. MEASURED (M9)'),
+    ('FP_W', 'HP_W + 2 * D_T', 'mm', 'Middle front plate width: over the finger pocket and its side walls; here the front is one plate, level with the collar face, from the table to the rim (no collar). PHOTO 2-5, user 2026-12-15'),
     ('HP_D', '32 mm', 'mm', 'Drawer front face to the finger hole back wall. MEASURED (M9)'),
     ('HP_Z0', '36 mm - D_Z0', 'mm', 'Finger pocket top (the ledge your fingers pull on) above the drawer underside; the pocket is open at the bottom of the front. MEASURED 36 from the table (M9), orientation PHOTO 25'),
     ('R_HP', '8 mm', 'mm', 'Finger hole scoop corner round, and the U cut in the drawer front. PHOTO 12/14.png'),
@@ -500,27 +501,40 @@ def stage_drawer():
     d = _mine()
     occ = new_component(d, 'Drawer')
     c = occ.component
-    xl, xr = 'X_C - D_W / 2', 'X_C + D_W / 2'
-    yf = 'D_YB - D_LEN'  # front face of the front panel
-    # 1 body box behind the front panel
+    xl, xr = 'X_C - D_W / 2', 'X_C + D_W / 2'  # over the collar
+    yf = 'D_YB - D_LEN'  # front face of the collar and of the middle plate ends
+    bl, br = xl + ' + COL_OUT', xr + ' - COL_OUT'  # body walls, outside
+    yfb, ybb = yf + ' + COL_OUT', 'D_YB - COL_OUT'
+    V = lambda e: _val(d, e)
+    # 1 body box: the walls sit COL_OUT inside the collar outline
     sk = sketch_xy(c, 'Body')
-    rect(sk, d, xl, yf + ' + FP_T', xr, 'D_YB')
+    rect(sk, d, bl, yfb, br, ybb)
     body = extrude(c, profiles(sk).item(0), 'D_Z0', 'D_H', NEW, 'Body box').bodies.item(0)
     body.name = 'Drawer'
-    V = lambda e: _val(d, e)
-    fillet(c, lin_edges(body, 'z', {}), 'R_DR', 'Drawer corners')
-    # 2 finger pocket: open to the front and underneath, up to the ledge at HP_Z0; its top edges rounded.
-    #   After the shell it is a hollow hump on the drawer floor (PHOTO 25).
+    # 2 middle front plate block: over the finger pocket the front comes forward to the collar face and
+    #   curves FP_BOW more in the middle; from the table (FP_Z0) to the rim. After the shell it is one
+    #   D_T plate, and the pocket cut leaves a thin leg each side down to the table (PHOTO 2-5, 7).
+    sk = sketch_xy(c, 'Front plate')
+    bowed_outline(sk, d, yfb, 'X_C - FP_W / 2', 'X_C + FP_W / 2', yf, 'X_C', yf + ' - FP_BOW')
+    print('front plate sketch fully constrained', sk.isFullyConstrained)
+    extrude(c, profiles(sk).item(0), 'FP_Z0', 'D_Z0 + D_H - FP_Z0', JOIN, 'Front plate', [body])
+    xb = (V(bl) * MM, V(br) * MM)
+    yb2 = (V(yfb) * MM, V(ybb) * MM)
+    corner = lambda e: (min(abs(e.startVertex.geometry.x - x) for x in xb) < 1e-4
+                        and min(abs(e.startVertex.geometry.y - y) for y in yb2) < 1e-4)
+    fillet(c, [e for e in lin_edges(body, 'z', {}) if corner(e)], 'R_DR', 'Drawer corners')
+    # 3 finger pocket: open to the front and underneath, up to the ledge at HP_Z0; it also cuts the
+    #   U opening in the middle plate. Its top edges rounded R_HP; after the shell a hollow hump (PHOTO 25).
     sk = sketch_xy(c, 'Handle pocket')
-    rect(sk, d, 'X_C - HP_W / 2', yf + ' - 1 mm', 'X_C + HP_W / 2', yf + ' + HP_D')
-    extrude(c, profiles(sk).item(0), 'D_Z0 - 1 mm', 'HP_Z0 + 1 mm', CUT, 'Handle pocket', [body])
+    rect(sk, d, 'X_C - HP_W / 2', yf + ' - FP_BOW - 1 mm', 'X_C + HP_W / 2', yf + ' + HP_D')
+    extrude(c, profiles(sk).item(0), 'FP_Z0 - 1 mm', 'D_Z0 + HP_Z0 - FP_Z0 + 1 mm', CUT, 'Handle pocket', [body])
     zf, yb = V('D_Z0 + HP_Z0'), V(yf + ' + HP_D')
     xs = (V('X_C - HP_W / 2'), V('X_C + HP_W / 2'))
     pe = [e for x in xs for e in lin_edges(body, 'y', {'x': x, 'z': zf})]
     pe += [e for x in xs for e in lin_edges(body, 'z', {'x': x, 'y': yb})]
     pe += lin_edges(body, 'x', {'y': yb, 'z': zf})
     fillet(c, pe, 'R_HP', 'Finger hole scoop')
-    # 3 shell, open top
+    # 4 shell, open top
     top = max((f for f in body.faces if f.geometry.surfaceType == adsk.core.SurfaceTypes.PlaneSurfaceType
                and f.evaluator.getNormalAtPoint(f.pointOnFace)[1].z > 0.99),
               key=lambda f: (round(f.pointOnFace.z, 4), f.area))
@@ -528,57 +542,40 @@ def stage_drawer():
     si = c.features.shellFeatures.createInput(oc, False)
     si.insideThickness = _vi('D_T')
     c.features.shellFeatures.add(si).name = 'Shell'
-    # 4 front panel: front face curved forward FP_BOW in the middle like the case front, back face straight (PHOTO 27/28)
-    sk = sketch_xy(c, 'Front panel')
-    bowed_outline(sk, d, yf + ' + FP_T', 'X_C - FP_W / 2', 'X_C + FP_W / 2', yf, 'X_C', yf + ' - FP_BOW')
-    print('front panel sketch fully constrained', sk.isFullyConstrained)
-    extrude(c, profiles(sk).item(0), 'FP_Z0', 'FP_H', JOIN, 'Front panel', [body])
-    # 5 upside-down U cut through the front panel (open at the bottom), its top corners rounded in the sketch (R_HP):
-    #   a sketch round regenerates reliably; a 3D fillet here lost its edges when D_FRONT changed.
-    sk = c.sketches.add(c.xZConstructionPlane)
-    sk.name = 'Panel U cut'
-    xL, xR = 'X_C - HP_W / 2', 'X_C + HP_W / 2'
-    zb, zt = 'FP_Z0 - 1 mm', 'D_Z0 + HP_Z0'
-    P = lambda ex, ez: sk.modelToSketchSpace(adsk.core.Point3D.create(V(ex) * MM, 0, V(ez) * MM))
-    L = sk.sketchCurves.sketchLines
-    bot = L.addByTwoPoints(P(xL, zb), P(xR, zb))
-    rgt = L.addByTwoPoints(bot.endSketchPoint, P(xR, zt))
-    top = L.addByTwoPoints(rgt.endSketchPoint, P(xL, zt))
-    lft = L.addByTwoPoints(top.endSketchPoint, bot.startSketchPoint)
-    gc = sk.geometricConstraints
-    gc.addHorizontal(bot); gc.addHorizontal(top); gc.addVertical(lft); gc.addVertical(rgt)
-    # sketch y = -model Z on the XZ plane; the bottom corners stay square, so they carry the dimensions
-    _dim(sk, bot.startSketchPoint, 'x', xL, d)
-    _dim(sk, bot.startSketchPoint, 'y', '-(%s)' % zb, d)
-    _dim(sk, bot.endSketchPoint, 'x', xR, d)
-    mid = sk.sketchPoints.add(P('X_C', zt))
-    gc.addCoincident(mid, top)  # (a midpoint rule is dropped when the corners are rounded)
-    _dim(sk, mid, 'x', 'X_C', d)
-    _dim(sk, mid, 'y', '-(%s)' % zt, d)
-    r = V('R_HP') * MM
-    for lb, at_start in ((rgt, True), (lft, False)):
-        cp = (top.startSketchPoint if at_start else top.endSketchPoint).geometry
-        pb = (lb.endSketchPoint if at_start else lb.startSketchPoint).geometry
-        arc = sk.sketchCurves.sketchArcs.addFillet(top, cp, lb, pb, r)
-        dm = sk.sketchDimensions.addRadialDimension(arc, adsk.core.Point3D.create(cp.x, cp.y + 1, 0))
-        dm.parameter.expression = 'R_HP'
-    print('U cut sketch fully constrained', sk.isFullyConstrained)
-    prof = max(sk.profiles, key=lambda q: q.areaProperties().area)
-    extrude(c, prof, yf + ' - FP_BOW - 1 mm', 'FP_T + FP_BOW + 1 mm', CUT, 'Panel U cut', [body])
+    # the shell curves the plate's back face too; fill it back to a straight back face at D_T behind
+    #   the plate ends (PHOTO 27/28), from the finger ledge to the rim
+    sk = sketch_xy(c, 'Front plate fill')
+    bowed_outline(sk, d, yf + ' + D_T', 'X_C - FP_W / 2', 'X_C + FP_W / 2', yf, 'X_C', yf + ' - FP_BOW')
+    extrude(c, profiles(sk).item(0), 'D_Z0 + HP_Z0', 'D_H - HP_Z0', JOIN, 'Front plate fill', [body])
+    # 5 top collar: COL_OUT out, COL_T thick, round the sides, the back and the front ends;
+    #   none over the middle plate (there the plate is the whole front)
+    sk = sketch_xy(c, 'Collar')
+    rect(sk, d, xl, yf, xr, 'D_YB')
+    rect(sk, d, 'X_C - D_WI / 2', yfb + ' + D_T', 'X_C + D_WI / 2', ybb + ' - D_T')
+    ring = min(profiles(sk), key=lambda q: q.areaProperties().area)
+    extrude(c, ring, 'D_Z0 + D_H - COL_T', 'COL_T', JOIN, 'Collar', [body])
+    sk = sketch_xy(c, 'Collar gap')
+    rect(sk, d, 'X_C - FP_W / 2 + D_T', yf + ' + D_T', 'X_C + FP_W / 2 - D_T', yfb + ' + D_T')
+    extrude(c, profiles(sk).item(0), 'D_Z0 + D_H - COL_T', 'COL_T + 1 mm', CUT, 'Collar gap', [body])
+    cx, cy = (V(xl) * MM, V(xr) * MM), (V(yf) * MM, V('D_YB') * MM)
+    ce = [e for e in lin_edges(body, 'z', {}) if min(abs(e.startVertex.geometry.x - x) for x in cx) < 1e-4
+          and min(abs(e.startVertex.geometry.y - y) for y in cy) < 1e-4]
+    print('collar corner edges', len(ce))
+    fillet(c, ce, 'R_DR + COL_OUT', 'Collar corners')
     # 6 divider slots: a rib block on each wall at the front-most slot, the slot gap cut
     #   through both blocks, then all three patterned toward the back.
     #   (Two rectangles that share a line in one sketch over-constrain, so one sketch each.)
     yc = '(D_YB - DIV_FIRST - (DIV_N - 1) * DIV_P)'
     half = '((DIV_T + DIV_CLR) / 2 + RIB_T)'
     feats = []
-    for nm, x0, x1 in (('Rib block L', 'X_C - D_W / 2 + D_T', 'X_C - D_W / 2 + D_T + RIB_D'),
-                       ('Rib block R', 'X_C + D_W / 2 - D_T - RIB_D', 'X_C + D_W / 2 - D_T')):
+    for nm, x0, x1 in (('Rib block L', 'X_C - D_WI / 2', 'X_C - D_WI / 2 + RIB_D'),
+                       ('Rib block R', 'X_C + D_WI / 2 - RIB_D', 'X_C + D_WI / 2')):
         sk = sketch_xy(c, nm)
         rect(sk, d, x0, yc + ' - ' + half, x1, yc + ' + ' + half)
         feats.append(extrude(c, profiles(sk).item(0), 'D_Z0 + D_T', 'D_H - D_T', JOIN, nm, [body]))
     sk = sketch_xy(c, 'Slot gap')
-    rect(sk, d, 'X_C - D_W / 2 + D_T', yc + ' - (DIV_T + DIV_CLR) / 2',
-         'X_C + D_W / 2 - D_T', yc + ' + (DIV_T + DIV_CLR) / 2')
+    rect(sk, d, 'X_C - D_WI / 2', yc + ' - (DIV_T + DIV_CLR) / 2',
+         'X_C + D_WI / 2', yc + ' + (DIV_T + DIV_CLR) / 2')
     feats.append(extrude(c, profiles(sk).item(0), 'D_Z0 + D_T', 'D_H', CUT, 'Slot gap', [body]))
     rpattern(c, feats, 'DIV_N', 'DIV_P', c.yConstructionAxis, name='Divider slots')
     bb = body.boundingBox
@@ -593,8 +590,8 @@ def stage_divider():
     c = occ.component
     yc = '(D_YB - DIV_FIRST - (DIV_SLOT - 1) * DIV_P)'
     sk = sketch_xy(c, 'Divider')
-    rect(sk, d, 'X_C - D_W / 2 + D_T + DIV_SIDE_CLR', yc + ' - DIV_T / 2',
-         'X_C + D_W / 2 - D_T - DIV_SIDE_CLR', yc + ' + DIV_T / 2')
+    rect(sk, d, 'X_C - D_WI / 2 + DIV_SIDE_CLR', yc + ' - DIV_T / 2',
+         'X_C + D_WI / 2 - DIV_SIDE_CLR', yc + ' + DIV_T / 2')
     b = extrude(c, profiles(sk).item(0), 'D_Z0 + D_T', 'DIV_HT', NEW, 'Divider').bodies.item(0)
     b.name = 'Divider'
 
@@ -610,7 +607,7 @@ def stage_divider():
     lim = j.jointMotion.slideLimits
     lim.isMinimumValueEnabled = True
     # pull-out limit: the drawer back wall reaches the stops (number, Fusion limits take no expression)
-    travel = _val(d, 'D_YB - D_T - ST_Y - ST_W') - 0.5
+    travel = _val(d, 'D_YB - COL_OUT - D_T - ST_Y - ST_W') - 0.5
     lim.minimumValue = -travel * MM
     print('slide limit mm', round(travel, 2))
     lim.isMaximumValueEnabled = True
@@ -710,7 +707,7 @@ def stage_check():
     print('interference closed', _interference(d))
     # slide the drawer out along its joint and check the path
     j = d.rootComponent.asBuiltJoints.itemByName('Drawer slide')
-    travel = _val(d, 'D_YB - D_T - ST_Y - ST_W')
+    travel = _val(d, 'D_YB - COL_OUT - D_T - ST_Y - ST_W')
     for mm in (-50, -100, -150, -(travel - 0.5)):
         j.jointMotion.slideValue = mm * MM
         print('interference drawer out', round(mm, 1), 'mm', _interference(d))
@@ -724,7 +721,8 @@ def stage_check():
     # flex test: change parameters one by one and back
     for name, test in (('H_W', '150 mm'), ('H_H', '80 mm'), ('H_D', '230 mm'), ('D_FRONT', '10 mm'),
                        ('WIN_N', '4'), ('DIV_N', '2'), ('JN_OUT', '7 mm'), ('XB_T', '1.5 mm'), ('ST_X', '30 mm'), ('HP_W', '60 mm'),
-                       ('R_CASE', '6 mm'), ('R_WIN', '5 mm'), ('XB_BOW', '5 mm'), ('H_OV', '10 mm'), ('XB_W', '18 mm'), ('R_DR', '5 mm'), ('R_HP', '5 mm'), ('FP_BOW', '5 mm')):
+                       ('R_CASE', '6 mm'), ('R_WIN', '5 mm'), ('XB_BOW', '5 mm'), ('H_OV', '10 mm'), ('XB_W', '18 mm'), ('R_DR', '5 mm'), ('R_HP', '5 mm'), ('FP_BOW', '5 mm'),
+                       ('COL_OUT', '3 mm'), ('COL_T', '3 mm')):
         p = d.userParameters.itemByName(name)
         old = p.expression
         p.expression = test
